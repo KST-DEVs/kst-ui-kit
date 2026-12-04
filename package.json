@@ -1,0 +1,46 @@
+{
+  "name": "kst-ui-kit",
+  "version": "0.1.0",
+  "description": "Personal UI template by KST-DEVs: reusable styles and components to kickstart projects.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/kst-ui-kit.js",
+  "module": "./dist/kst-ui-kit.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/kst-ui-kit.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6006",
+    "build": "vite build",
+    "build-storybook": "storybook build",
+    "lint": "oxlint"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "react": "latest",
+    "react-dom": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "vite-plugin-dts": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/vite": "latest",
+    "oxlint": "latest",
+    "storybook": "latest",
+    "@storybook/react-vite": "latest"
+  }
+}

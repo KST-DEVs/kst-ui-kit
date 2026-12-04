@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Scroll fino y oscuro para la plantilla */
+.kst-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #404040 transparent;
+}
+.kst-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.kst-scroll::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 9999px;
+}

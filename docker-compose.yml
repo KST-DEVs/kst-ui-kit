@@ -1,0 +1,22 @@
+services:
+  # Desarrollo: http://localhost:6006
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "6006:6006"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - DOCKER=true
+      # Detectar cambios desde Windows (recarga en vivo)
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+
+  # Demo compilada servida con nginx: http://localhost:8080
+  demo:
+    build: .
+    ports:
+      - "8080:80"
