@@ -42,5 +42,8 @@
     "oxlint": "latest",
     "storybook": "latest",
     "@storybook/react-vite": "latest"
+  },
+  "dependencies": {
+    "simple-icons": "latest"
   }
 }

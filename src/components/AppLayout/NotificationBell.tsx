@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useDismiss } from "./useDismiss";
+import { Badge } from "../Badge";
 
 export interface AppNotification {
   id: string;
@@ -57,11 +58,9 @@ export function NotificationBell({ notifications, onSelect, onViewAll }: Notific
           <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        {unread > 0 && (
-          <span className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-neutral-950 bg-red-600 px-1 text-xs font-bold text-white">
-            {unread > 99 ? "99+" : unread}
-          </span>
-        )}
+        <span className="absolute -right-1 -top-1">
+          <Badge count={unread} />
+        </span>
       </button>
 
       {open && (

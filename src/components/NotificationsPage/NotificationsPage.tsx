@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
 import type { AppNotification } from "../AppLayout/NotificationBell";
+import { EmptyAction, EmptyState } from "../EmptyState";
+import { StatusBadge } from "../Badge";
+import { Tooltip } from "../Tooltip";
+import { SelectField } from "../Form";
 
 export interface NotificationsPageProps {
   notifications: AppNotification[];
@@ -108,19 +112,21 @@ export function NotificationsPage({
 
         <div className="hidden h-8 w-px bg-neutral-800 sm:block" />
 
-        <button type="button" onClick={onMarkAllRead} title="Marcar todas como leídas" aria-label="Marcar todas como leídas" className={`${btn} w-12 px-0`}>
+        <Tooltip text="Marcar todas como leídas">
+        <button type="button" onClick={onMarkAllRead} aria-label="Marcar todas como leídas" className={`${btn} w-12 px-0`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" className="h-5 w-5">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="m3 7 9 6 9-6" />
           </svg>
         </button>
+        </Tooltip>
 
         <button type="button" onClick={onToggleMute} className={`${btn} ${muted ? "border-red-900 text-red-400" : ""}`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-            <path d="M6 8a6 6 0 0 1 9.3-5M18 8c0 7 3 9 3 9H9" />
-            <path d="M6 8c0 7-3 9-3 9h3" />
+            <path d="M8.7 3.6A6 6 0 0 1 18 8c0 4 1 6.3 1.9 7.6" />
+            <path d="M17 17H3s3-2 3-9c0-.7.1-1.4.4-2" />
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-            <path d="m2 2 20 20" />
+            <path d="m3 3 18 18" />
           </svg>
           {muted ? "Silenciado" : "Silenciar"}
         </button>
@@ -132,6 +138,7 @@ export function NotificationsPage({
           <SelectField
             label="Estado"
             value={filter}
+            className="w-full sm:w-80"
             onChange={(v) => setFilter(v as Filter)}
             options={[
               ["todas", "Todas"],
@@ -142,6 +149,7 @@ export function NotificationsPage({
           <SelectField
             label="Tipo"
             value={typeFilter}
+            className="w-full sm:w-80"
             onChange={setTypeFilter}
             options={[["", "Todos los tipos"], ...types.map((t) => [t, t] as [string, string])]}
           />
@@ -175,23 +183,30 @@ export function NotificationsPage({
           <tbody className="divide-y divide-neutral-800">
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-5 py-10 text-center text-neutral-500">
-                  No hay notificaciones
+                <td colSpan={5}>
+                  {notifications.length === 0 ? (
+                    <EmptyState compact kind="first" title="No tienes notificaciones" text="Aquí aparecerán los avisos importantes del sistema." />
+                  ) : (
+                    <EmptyState compact kind="search" title="Ninguna notificación coincide" text="Prueba con otra búsqueda o quita los filtros.">
+                      <EmptyAction
+                        onClick={() => {
+                          setText("");
+                          setQuery("");
+                          setFilter("todas");
+                          setTypeFilter("");
+                        }}
+                      >
+                        Limpiar búsqueda y filtros
+                      </EmptyAction>
+                    </EmptyState>
+                  )}
                 </td>
               </tr>
             )}
             {rows.map((n) => (
               <tr key={n.id} className={n.read ? "bg-neutral-950" : "bg-neutral-900/60"}>
                 <td className="px-5 py-5 align-middle">
-                  {n.read ? (
-                    <span className="inline-flex items-center gap-2 rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-400">
-                      Leída
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 rounded-full bg-red-950/60 px-3 py-1 text-xs font-semibold text-red-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-red-500" /> Nueva
-                    </span>
-                  )}
+                  {n.read ? <StatusBadge tone="neutral" dot={false}>Leída</StatusBadge> : <StatusBadge tone="danger">Nueva</StatusBadge>}
                 </td>
                 <td className="whitespace-nowrap px-5 py-5 text-neutral-300">{n.date}</td>
                 <td className="px-5 py-5 text-neutral-300">{n.company ?? "—"}</td>
@@ -204,9 +219,9 @@ export function NotificationsPage({
                 </td>
                 <td className="px-5 py-5">
                   <div className="flex justify-center gap-2">
+                    <Tooltip text={expanded[n.id] ? "Ver menos" : "Ver mensaje completo"}>
                     <button
                       type="button"
-                      title="Ver"
                       aria-label="Ver"
                       onClick={() => {
                         setExpanded((e) => ({ ...e, [n.id]: !e[n.id] }));
@@ -219,19 +234,23 @@ export function NotificationsPage({
                         <circle cx="12" cy="12" r="3" />
                       </svg>
                     </button>
+                    </Tooltip>
+                    <Tooltip text={n.read ? "Ya está leída" : "Marcar como leída"}>
+                    <span className="inline-flex" tabIndex={n.read ? 0 : -1}>
                     <button
                       type="button"
-                      title="Marcar como leída"
                       aria-label="Marcar como leída"
                       disabled={n.read}
                       onClick={() => onMarkRead?.(n.id)}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-800 text-neutral-300 hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-30"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-800 text-neutral-300 hover:bg-neutral-800 disabled:pointer-events-none disabled:opacity-30"
                     >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
                         <path d="m2 12 5 5L18 6" />
                         <path d="m12 16 1 1L22 8" />
                       </svg>
                     </button>
+                    </span>
+                    </Tooltip>
                   </div>
                 </td>
               </tr>
@@ -240,40 +259,6 @@ export function NotificationsPage({
         </table>
       </div>
     </div>
-  );
-}
-
-function SelectField({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: [string, string][];
-}) {
-  return (
-    <label className="flex w-full flex-col gap-1.5 sm:w-80">
-      <span className="text-sm text-neutral-400">{label}</span>
-      <span className="relative">
-        <select
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="h-11 w-full appearance-none rounded-lg border border-neutral-800 bg-neutral-900 px-4 pr-10 text-sm font-medium text-neutral-100 focus:border-neutral-500 focus:outline-none"
-        >
-          {options.map(([v, l]) => (
-            <option key={v} value={v}>
-              {l}
-            </option>
-          ))}
-        </select>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500">
-          <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-    </label>
   );
 }
 

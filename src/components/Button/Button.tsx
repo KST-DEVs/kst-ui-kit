@@ -1,22 +1,39 @@
 import type { ButtonHTMLAttributes } from "react";
+import { Spinner } from "../Spinner";
 
-type Variant = "primary" | "secondary" | "danger";
+type Variant = "primary" | "secondary" | "danger" | "ghost";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
+  /** Muestra spinner, bloquea el botón (evita doble clic) */
+  loading?: boolean;
+  /** Texto mientras carga (ej. "Guardando…") */
+  loadingText?: string;
 }
 
 const variants: Record<Variant, string> = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700",
-  secondary: "bg-gray-200 text-gray-900 hover:bg-gray-300",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  primary: "bg-red-700 text-white hover:bg-red-600",
+  secondary: "border border-neutral-700 bg-neutral-900 text-neutral-100 hover:bg-neutral-800",
+  danger: "border border-red-900 text-red-400 hover:bg-red-950/50",
+  ghost: "text-neutral-300 hover:bg-neutral-900 hover:text-white",
 };
 
-export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
+/*
+  [ Guardar ]  →  [ ◠ Guardando… ]  →  toast "✓ Cambios guardados" (abajo a la derecha)
+*/
+export function Button({ variant = "primary", loading, loadingText, className = "", children, disabled, ...props }: ButtonProps) {
   return (
     <button
-      className={`rounded-lg px-4 py-2 font-medium transition-colors disabled:opacity-50 ${variants[variant]} ${className}`}
+      type="button"
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={`inline-flex h-11 min-w-28 items-center justify-center gap-2.5 rounded-lg px-5 text-sm font-semibold transition-colors disabled:opacity-60 ${
+        loading ? "cursor-progress" : "disabled:cursor-not-allowed"
+      } ${variants[variant]} ${className}`}
       {...props}
-    />
+    >
+      {loading && <Spinner inherit size={16} />}
+      {loading && loadingText ? loadingText : children}
+    </button>
   );
 }

@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { useDismiss } from "./useDismiss";
+import { useOnlineStatus, useStoredState } from "../../hooks";
+import { Tooltip } from "../Tooltip";
 import { NotificationBell, type AppNotification } from "./NotificationBell";
 import { SidebarNav, type AppModule } from "./SidebarNav";
 
@@ -46,6 +48,13 @@ export interface AppLayoutProps {
   /** Visor de contenido */
   children: ReactNode;
   defaultSidebarOpen?: boolean;
+  /** Versión del sistema, se muestra centrada al pie del menú (ej. "v0.1.0") */
+  version?: string;
+  /**
+   * Prefijo para recordar en el navegador el estado del menú
+   * (expandido/comprimido y módulos abiertos). null = no recordar.
+   */
+  storageKey?: string | null;
 }
 
 /*
@@ -74,8 +83,12 @@ export function AppLayout({
   headerContent,
   children,
   defaultSidebarOpen = true,
+  version,
+  storageKey = "kst-sidebar",
 }: AppLayoutProps) {
-  const [open, setOpen] = useState(defaultSidebarOpen);
+  // Recuerda si el menú quedó expandido o comprimido
+  const [open, setOpen] = useStoredState(storageKey && `${storageKey}-abierto`, defaultSidebarOpen);
+  const online = useOnlineStatus();
 
   return (
     <div className="flex h-screen bg-black text-neutral-100">
@@ -88,35 +101,48 @@ export function AppLayout({
         {/* LOGO */}
         <div
           className={`relative flex shrink-0 items-center justify-center border-b border-neutral-800 ${
-            open ? "h-48 p-4" : "h-36 flex-col gap-3"
+            open ? "h-56 flex-col px-3 py-2" : "h-36 flex-col gap-3"
           }`}
         >
           {!open && (
+            <Tooltip side="right" text="Abrir menú">
             <button
               type="button"
               aria-label="Abrir menú"
-              title="Abrir menú"
               onClick={() => setOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-2xl leading-none text-neutral-300 hover:bg-neutral-800 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-neutral-400 hover:bg-neutral-800 hover:text-white"
             >
-              ☰
+              {/* Mismo tamaño y grosor que la lupa */}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
             </button>
+            </Tooltip>
           )}
-          {open ? logo : (logoCollapsed ?? logo)}
           {open && (
-            <button
-              type="button"
-              aria-label="Cerrar menú"
-              onClick={() => setOpen(false)}
-              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-md border border-neutral-950 bg-neutral-950 text-neutral-400 hover:text-white"
-            >
-              ✕
-            </button>
+            <div className="flex h-10 w-full shrink-0 justify-end">
+              <Tooltip side="bottom" text="Contraer menú">
+              <button
+                type="button"
+                aria-label="Cerrar menú"
+                onClick={() => setOpen(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-neutral-800 hover:text-white"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+              </Tooltip>
+            </div>
           )}
+          {open ? <div className="flex min-h-0 flex-1 items-center justify-center">{logo}</div> : (logoCollapsed ?? logo)}
+          {/* Espacio inferior del mismo alto que la fila de la ✕: el logo queda centrado (3 bandas iguales arriba/abajo) */}
+          {open && <div aria-hidden="true" className="h-10 w-full shrink-0" />}
         </div>
 
         {/* BUSCADOR + MÓDULOS */}
         <SidebarNav
+          storageKey={storageKey && `${storageKey}-modulos`}
           collapsed={!open}
           onExpand={() => setOpen(true)}
           modules={modules}
@@ -125,6 +151,13 @@ export function AppLayout({
           onSelectModule={onSelectModule}
           onSelectScreen={onSelectScreen}
         />
+
+        {/* VERSIÓN (pie del menú, centrada) */}
+        {version && (
+          <div className="shrink-0 border-t border-neutral-800 py-3 text-center text-xs tabular-nums text-neutral-500">
+            {open ? version : version.replace(/^v?(\d+\.\d+).*/, "v$1")}
+          </div>
+        )}
       </aside>
 
       {/* ===== COLUMNA DERECHA ===== */}
@@ -141,6 +174,17 @@ export function AppLayout({
           )}
           <UserBadge user={user} menu={userMenu} />
         </header>
+
+        {/* AVISO SIN CONEXIÓN */}
+        {!online && (
+          <div role="alert" className="flex shrink-0 items-center gap-3 border-b border-red-900/60 bg-red-950/40 px-6 py-2.5 text-sm text-red-300">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-4 w-4 shrink-0" aria-hidden="true">
+              <path d="M7 18.5h9.5a3.5 3.5 0 0 0 .8-6.9A5.5 5.5 0 0 0 6.9 10.2 4.2 4.2 0 0 0 7 18.5z" />
+              <path d="M4 4l16 16" />
+            </svg>
+            Sin conexión. Los cambios no se guardarán hasta que vuelva el internet.
+          </div>
+        )}
 
         {/* VISOR DE CONTENIDO (con scroll) */}
         <main className="kst-scroll flex-1 overflow-y-auto p-6">{children}</main>
