@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Alert con 4 tipos y botón para cerrar
-- [ ] Popover al hacer clic
-- [ ] TextField y SelectField con etiqueta, ayuda y error
+- [x] Alert con 4 tipos y botón para cerrar
+- [x] Popover al hacer clic
+- [x] TextField y SelectField con etiqueta, ayuda y error
 
 ## Notas
 

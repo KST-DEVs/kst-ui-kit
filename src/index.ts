@@ -18,3 +18,6 @@ export * from "./components/Menu";
 export * from "./sounds";
 export * from "./components/SoundSettings";
 export * from "./components/AppLayout";
+export * from "./components/Alert";
+export * from "./components/Popover";
+export * from "./components/Form";
