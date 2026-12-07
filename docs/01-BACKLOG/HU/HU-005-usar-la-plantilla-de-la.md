@@ -7,15 +7,15 @@
 - **Prioridad:** M
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Menú lateral con módulos y submódulos, buscador y modo comprimido
-- [ ] Header con campana de notificaciones y menú de usuario
-- [ ] Menú de usuario con tema y sonidos
-- [ ] Recuerda el menú y la última pantalla
-- [ ] Demo con General → Notificaciones, Seguridad → Usuarios y Configuración
+- [x] Menú lateral con módulos y submódulos, buscador y modo comprimido
+- [x] Header con campana de notificaciones y menú de usuario
+- [x] Menú de usuario con tema y sonidos
+- [x] Recuerda el menú y la última pantalla
+- [x] Demo con General → Notificaciones, Seguridad → Usuarios y Configuración
 
 ## Notas
 

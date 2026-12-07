@@ -17,3 +17,4 @@ export * from "./components/Tooltip";
 export * from "./components/Menu";
 export * from "./sounds";
 export * from "./components/SoundSettings";
+export * from "./components/AppLayout";
