@@ -14,3 +14,4 @@ export * from "./components/Lazy";
 export * from "./components/Toast";
 export * from "./components/Modal";
 export * from "./components/Tooltip";
+export * from "./components/Menu";

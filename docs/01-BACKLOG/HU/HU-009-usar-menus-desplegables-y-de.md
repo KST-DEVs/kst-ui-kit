@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Menú del botón ⋯ y menú de clic derecho
-- [ ] Navegación con flechas, Enter y Esc
-- [ ] Pruebas de interacción (`play`)
+- [x] Menú del botón ⋯ y menú de clic derecho
+- [x] Navegación con flechas, Enter y Esc
+- [x] Pruebas de interacción (`play`)
 
 ## Notas
 
