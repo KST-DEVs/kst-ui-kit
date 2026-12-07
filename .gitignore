@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Python
+__pycache__/
+*.pyc
+
+# Scripts de gestión: solo se publica la carpeta (vacía)
+docs/06-SCRIPTS/*
+!docs/06-SCRIPTS/.gitkeep
