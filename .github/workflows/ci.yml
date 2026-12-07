@@ -1,0 +1,77 @@
+# Revisión automática (HU-002)
+# En cada PR a main y en cada push a main:
+#   1. Instala dependencias (npm ci)
+#   2. Lint (oxlint)
+#   3. Tipos (tsc --noEmit)
+#   4. Pruebas automáticas (vitest)
+#   5. Historias de Storybook: cada una debe renderizar y pasar la revisión de accesibilidad (axe)
+#   6. Build de la librería (vite build)
+#   7. Build de Storybook → se sube como .zip descargable (pestaña "Summary" del Action)
+# Storybook publicado en GitHub Pages: HU-006.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    name: Lint + Tipos + Pruebas + Accesibilidad + Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+
+      - name: Pruebas y cobertura
+        run: npm run coverage
+
+      - name: Subir reporte de cobertura
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || 'main' }}
+          path: coverage
+          retention-days: 14
+
+      - name: Navegadores para las pruebas de historias
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Historias y accesibilidad (3 navegadores)
+        run: npm run test:stories
+
+      - name: Build de la librería
+        run: npm run build
+
+      - name: Build de Storybook
+        run: npm run build-storybook -- --quiet
+
+      - name: Subir Storybook (descargable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || 'main' }}
+          path: storybook-static
+          retention-days: 14
