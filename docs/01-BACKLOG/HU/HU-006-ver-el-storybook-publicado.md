@@ -7,12 +7,12 @@
 - **Prioridad:** S
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Storybook publicado en GitHub Pages al fusionar en main
-- [ ] Enlace en el README y en el About del repo
+- [x] Storybook publicado en GitHub Pages al fusionar en main
+- [x] Enlace en el README y en el About del repo
 
 ## Notas
 

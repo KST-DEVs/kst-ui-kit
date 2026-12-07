@@ -2,7 +2,7 @@
 
 Kit de interfaz abierto de **KST-DEVs** en React + TypeScript + Tailwind: plantilla de administración, acceso, usuarios, notificaciones, tablas y componentes, con tres temas (oscuro, claro-oscuro y claro).
 
-> En construcción: el avance de cada sprint está en el [tablero del proyecto](https://github.com/orgs/KST-DEVs/projects/4) y en [`docs/`](docs/README.md).
+**Storybook en vivo:** [kst-devs.github.io/kst-ui-kit](https://kst-devs.github.io/kst-ui-kit/) · **Avance:** [tablero del proyecto](https://github.com/orgs/KST-DEVs/projects/4) y [`docs/`](docs/README.md)
 
 ## Empezar
 

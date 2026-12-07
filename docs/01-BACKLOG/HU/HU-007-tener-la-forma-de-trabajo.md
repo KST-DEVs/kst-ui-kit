@@ -7,14 +7,14 @@
 - **Prioridad:** S
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Docs: backlog, sprints, flujo de trabajo y comandos
-- [ ] Plantilla de PR con `Closes #N` y checklist
-- [ ] Tablero público con issues y milestones por sprint
-- [ ] Rama main protegida: solo por PR y con la revisión automática en verde
+- [x] Docs: backlog, sprints, flujo de trabajo y comandos
+- [x] Plantilla de PR con `Closes #N` y checklist
+- [x] Tablero público con issues y milestones por sprint
+- [x] Rama main protegida: solo por PR y con la revisión automática en verde
 
 ## Notas
 
