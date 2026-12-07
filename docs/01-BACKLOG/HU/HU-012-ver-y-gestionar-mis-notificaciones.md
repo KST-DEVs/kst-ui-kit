@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 2
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Pantalla con búsqueda y filtros
-- [ ] Marcar una o todas como leídas (con Deshacer)
-- [ ] La campana del header muestra las no leídas
+- [x] Pantalla con búsqueda y filtros
+- [x] Marcar una o todas como leídas (con Deshacer)
+- [x] La campana del header muestra las no leídas
 
 ## Notas
 

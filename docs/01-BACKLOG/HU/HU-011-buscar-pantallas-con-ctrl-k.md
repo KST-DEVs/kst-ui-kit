@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 2
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Ctrl+K abre la búsqueda
-- [ ] Filtra pantallas y acciones mientras escribo
-- [ ] Enter abre el resultado
+- [x] Ctrl+K abre la búsqueda
+- [x] Filtra pantallas y acciones mientras escribo
+- [x] Enter abre el resultado
 
 ## Notas
 

@@ -4,6 +4,7 @@ import { AppLayout } from "./AppLayout";
 import type { AppModule } from "./SidebarNav";
 import { useStoredState } from "../../hooks";
 import { SoundSettings } from "../SoundSettings";
+import { NotificationsPage } from "../NotificationsPage";
 import { ToastProvider, useToast } from "../Toast";
 import { areSoundsEnabled, playSound, setSoundsEnabled } from "../../sounds";
 import { themeMenuItems, useTheme } from "../../theme";
@@ -15,7 +16,7 @@ import pkg from "../../../package.json";
   Plantilla de la aplicación (HU-005)
   ───────────────────────────────────
   Menú lateral con módulos y submódulos, header con campana y menú de usuario (tema y sonidos).
-  Las pantallas Notificaciones (HU-012) y Usuarios (HU-014) llegan en el Sprint 02.
+  Búsqueda rápida con Ctrl+K (HU-011) y pantalla de notificaciones (HU-012). Usuarios llega en la HU-014.
 */
 
 const Icon = ({ d }: { d: ReactNode }) => (
@@ -31,7 +32,12 @@ const icons = {
 
 const modules: AppModule[] = [
   { id: "general", label: "General", icon: icons.home, screens: [{ id: "notificaciones", label: "Notificaciones" }] },
-  { id: "seguridad", label: "Seguridad", icon: icons.shield, screens: [{ id: "usuarios", label: "Usuarios" }] },
+  {
+    id: "seguridad",
+    label: "Seguridad",
+    icon: icons.shield,
+    screens: [{ id: "usuarios", label: "Usuarios", actions: [{ id: "cambiar-pass", label: "Cambiar contraseñas" }] }],
+  },
   { id: "configuracion", label: "Configuración", icon: icons.gear },
 ];
 
@@ -46,10 +52,15 @@ function Demo({ defaultSidebarOpen = true, remember = true }: { defaultSidebarOp
   const [sounds, setSounds] = useState(areSoundsEnabled);
   const { theme, setTheme } = useTheme();
   const [notifications, setNotifications] = useState(ejemploNotificaciones);
+  const [muted, setMuted] = useState(false);
   const toast = useToast();
 
   const mod = modules.find((m) => m.id === moduleId);
   const screen = mod?.screens?.find((s) => s.id === screenId);
+  const markRead = (id: string) => {
+    setNotifications((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n)));
+    if (!muted) playSound("campanita");
+  };
   const goToNotifications = () => {
     setModuleId("general");
     setScreenId("notificaciones");
@@ -60,7 +71,12 @@ function Demo({ defaultSidebarOpen = true, remember = true }: { defaultSidebarOp
       defaultSidebarOpen={defaultSidebarOpen}
       storageKey={remember ? "kst-sidebar" : null}
       version={`v${pkg.version}`}
-      commandPalette={false}
+      onAction={(m, s, a) => {
+        // Búsqueda rápida (Ctrl+K): abre la pantalla y avisa qué acción se eligió (HU-011)
+        setModuleId(m);
+        setScreenId(s ?? "");
+        toast({ type: "info", title: a, text: "Acción elegida desde la búsqueda rápida" });
+      }}
       logo={<img src={kstLogo} alt="KST-DEVs" className="h-32 w-32 object-contain" />}
       logoCollapsed={<img src={kstLogo40} alt="KST-DEVs" className="h-10 w-10 object-contain" />}
       modules={modules}
@@ -77,8 +93,7 @@ function Demo({ defaultSidebarOpen = true, remember = true }: { defaultSidebarOp
       user={{ name: "Administrador (admin)", role: "Acceso total al sistema" }}
       notifications={notifications}
       onNotificationClick={(id) => {
-        setNotifications((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n)));
-        playSound("campanita");
+        markRead(id);
         goToNotifications();
       }}
       onViewAllNotifications={goToNotifications}
@@ -116,13 +131,24 @@ function Demo({ defaultSidebarOpen = true, remember = true }: { defaultSidebarOp
             }}
           />
         </div>
+      ) : screenId === "notificaciones" ? (
+        <NotificationsPage
+          notifications={notifications}
+          onMarkRead={markRead}
+          onMarkAllRead={() => {
+            const before = notifications;
+            setNotifications((list) => list.map((n) => ({ ...n, read: true })));
+            if (!muted) playSound("exito");
+            toast({ type: "success", title: "Todas marcadas como leídas", action: { label: "Deshacer", onClick: () => setNotifications(before) } });
+          }}
+          muted={muted}
+          onToggleMute={() => setMuted((v) => !v)}
+        />
       ) : (
         <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-8">
           <h2 className="text-xl font-semibold">{screen?.label ?? mod?.label} — próximamente</h2>
           <p className="mt-2 text-sm text-neutral-400">
-            {screenId === "usuarios"
-              ? "La gestión de usuarios llega en la HU-014."
-              : "La pantalla de notificaciones llega en la HU-012. Mientras tanto, usa la campana del header."}
+            La gestión de usuarios llega en la HU-014.
           </p>
         </div>
       )}

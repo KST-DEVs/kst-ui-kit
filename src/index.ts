@@ -21,3 +21,5 @@ export * from "./components/AppLayout";
 export * from "./components/Alert";
 export * from "./components/Popover";
 export * from "./components/Form";
+export * from "./components/CommandPalette";
+export * from "./components/NotificationsPage";
