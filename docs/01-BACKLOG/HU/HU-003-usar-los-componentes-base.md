@@ -7,13 +7,13 @@
 - **Prioridad:** M
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Button, Badge, Spinner, ProgressBar, Skeleton, EmptyState, LoadingOverlay y Lazy con su historia
-- [ ] Librería de íconos
-- [ ] Cada componente documentado en Storybook
+- [x] Button, Badge, Spinner, ProgressBar, Skeleton, EmptyState, LoadingOverlay y Lazy con su historia
+- [x] Librería de íconos
+- [x] Cada componente documentado en Storybook
 
 ## Notas
 

@@ -7,13 +7,13 @@
 - **Prioridad:** M
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Modal y ConfirmDialog accesibles (foco, Esc, lectores de pantalla)
-- [ ] Toast con tipos (éxito, info, advertencia, error) y acción «Deshacer»
-- [ ] Tooltip en botones de solo ícono
+- [x] Modal y ConfirmDialog accesibles (foco, Esc, lectores de pantalla)
+- [x] Toast con tipos (éxito, info, advertencia, error) y acción «Deshacer»
+- [x] Tooltip en botones de solo ícono
 
 ## Notas
 
