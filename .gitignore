@@ -163,3 +163,12 @@ __pycache__/
 # Scripts de gestión: solo se publica la carpeta (vacía)
 docs/06-SCRIPTS/*
 !docs/06-SCRIPTS/.gitkeep
+
+# Proyecto
+node_modules/
+dist/
+storybook-static/
+coverage/
+.env
+.env.*
+*.tgz

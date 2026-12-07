@@ -1,0 +1,73 @@
+{
+  "name": "@kst-devs/ui-kit",
+  "version": "0.1.0",
+  "description": "Kit de interfaz abierto de KST-DEVs: plantilla, componentes y temas en React + TypeScript + Tailwind.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KST-DEVs/kst-ui-kit.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/kst-ui-kit.js",
+  "module": "./dist/kst-ui-kit.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/kst-ui-kit.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6006",
+    "build": "vite build",
+    "build-storybook": "storybook build",
+    "lint": "oxlint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project=unit",
+    "test:stories": "vitest run --project=storybook",
+    "test:watch": "vitest",
+    "coverage": "vitest run --project=unit --coverage"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-vitest": "^11.0.2",
+    "@storybook/react-vite": "latest",
+    "@tailwindcss/vite": "latest",
+    "@testing-library/dom": "latest",
+    "@testing-library/jest-dom": "latest",
+    "@testing-library/react": "latest",
+    "@testing-library/user-event": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "jsdom": "latest",
+    "oxlint": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "storybook": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vite-plugin-dts": "latest",
+    "vitest": "latest",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "playwright": "latest",
+    "@types/node": "^22"
+  },
+  "dependencies": {
+    "simple-icons": "latest"
+  }
+}

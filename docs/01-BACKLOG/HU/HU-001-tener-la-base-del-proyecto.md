@@ -7,14 +7,14 @@
 - **Prioridad:** M
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Proyecto con Vite, React, TypeScript y Tailwind v4
-- [ ] Storybook funcionando con `npm run dev`
-- [ ] Paquete `@kst-devs/ui-kit` con README y licencia MIT
-- [ ] Sistema de temas: oscuro, claro-oscuro, claro y según el sistema
+- [x] Proyecto con Vite, React, TypeScript y Tailwind v4
+- [x] Storybook funcionando con `npm run dev`
+- [x] Paquete `@kst-devs/ui-kit` con README y licencia MIT
+- [x] Sistema de temas: oscuro, claro-oscuro, claro y según el sistema
 
 ## Notas
 

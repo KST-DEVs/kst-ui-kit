@@ -1,2 +1,56 @@
-# kst-ui-kit
-Componentes base de KST-DEVs en React + Tailwind: botones, formularios, modales, avisos, íconos y 3 temas. Libre para usar.
+# KST UI Kit
+
+Kit de interfaz abierto de **KST-DEVs** en React + TypeScript + Tailwind: plantilla de administración, acceso, usuarios, notificaciones, tablas y componentes, con tres temas (oscuro, claro-oscuro y claro).
+
+> En construcción: el avance de cada sprint está en el [tablero del proyecto](https://github.com/orgs/KST-DEVs/projects/4) y en [`docs/`](docs/README.md).
+
+## Empezar
+
+**Necesitas:** Node.js 20 o superior.
+
+```bash
+git clone https://github.com/KST-DEVs/kst-ui-kit.git
+cd kst-ui-kit
+npm install
+npm run dev
+```
+
+Storybook abre en [http://localhost:6006](http://localhost:6006). Cambia el tema con el selector **Tema** de la barra superior.
+
+## Scripts
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Storybook en desarrollo |
+| `npm run build` | Genera el paquete en `dist/` |
+| `npm run lint` | Revisa el código con oxlint |
+| `npm run typecheck` | Revisa los tipos (TypeScript) |
+| `npm test` | Pruebas unitarias (Vitest) |
+| `npm run test:stories` | Prueba cada historia con revisión de accesibilidad en Chromium, Firefox y WebKit |
+
+## Temas
+
+```tsx
+import { useTheme, themeMenuItems } from "@kst-devs/ui-kit";
+
+const { theme, setTheme } = useTheme(); // "dark" | "dim" | "light" | "system"
+```
+
+Los componentes usan la escala `neutral` de Tailwind y el fondo `bg-page`; cada tema solo cambia esas variables CSS. Para que la página no parpadee al cargar, copia `THEME_INIT_SCRIPT` en un `<script>` del `<head>`.
+
+## Cómo trabajamos
+
+Cada cambio es una historia de usuario (HU) con su Issue, su rama y su PR revisado por un compañero y por la revisión automática. Detalle en [`docs/03-EQUIPO/flujo-de-trabajo.md`](docs/03-EQUIPO/flujo-de-trabajo.md).
+
+## Equipo
+
+| | GitHub |
+|---|---|
+| Keysi Bardales | [@bvasquezkeysije](https://github.com/bvasquezkeysije) |
+| Maycol Agurto | [@maycolsalva](https://github.com/maycolsalva) |
+| Richard Davis | [@richardpdavisj](https://github.com/richardpdavisj) |
+| Thais | [@sagomesthais](https://github.com/sagomesthais) |
+
+## Licencia
+
+[MIT](LICENSE) © KST-DEVs
