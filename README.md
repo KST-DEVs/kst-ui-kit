@@ -44,12 +44,12 @@ Cada cambio es una historia de usuario (HU) con su Issue, su rama y su PR revisa
 
 ## Equipo
 
-| | GitHub |
+| Integrante | GitHub |
 |---|---|
 | Keysi Bardales | [@bvasquezkeysije](https://github.com/bvasquezkeysije) |
 | Maycol Agurto | [@maycolsalva](https://github.com/maycolsalva) |
 | Richard Davis | [@richardpdavisj](https://github.com/richardpdavisj) |
-| Thais | [@sagomesthais](https://github.com/sagomesthais) |
+| Thais Gomes | [@sagomesthais](https://github.com/sagomesthais) |
 
 ## Licencia
 

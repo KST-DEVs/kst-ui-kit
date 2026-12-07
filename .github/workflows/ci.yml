@@ -57,8 +57,25 @@ jobs:
           path: coverage
           retention-days: 14
 
+      # Los navegadores se guardan en caché: solo se descargan cuando cambia la versión de Playwright
+      - name: Versión de Playwright
+        id: pw
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Caché de navegadores
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
       - name: Navegadores para las pruebas de historias
+        if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Librerías del sistema para los navegadores (con caché)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium firefox webkit
 
       - name: Historias y accesibilidad (3 navegadores)
         run: npm run test:stories

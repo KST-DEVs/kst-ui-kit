@@ -39,7 +39,7 @@
 | ☐ | HU-023 | Exportar la tabla | [#24](https://github.com/KST-DEVs/kst-ui-kit/issues/24) |
 | ☐ | HU-024 | Usar tablas con miles de registros | [#25](https://github.com/KST-DEVs/kst-ui-kit/issues/25) |
 
-## Thais (@sagomesthais) · 4 pendientes
+## Thais Gomes (@sagomesthais) · 4 pendientes
 
 | | HU | Título | Issue |
 |---|---|---|---|
