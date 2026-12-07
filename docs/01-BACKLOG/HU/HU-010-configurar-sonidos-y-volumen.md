@@ -7,13 +7,13 @@
 - **Prioridad:** C
 - **Sprint:** 1
 - **Responsable:** @bvasquezkeysije
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Pantalla Configuración con SoundSettings
-- [ ] Sonidos en acciones clave
-- [ ] Se recuerda la elección al recargar
+- [x] Pantalla Configuración con SoundSettings
+- [x] Sonidos en acciones clave
+- [x] Se recuerda la elección al recargar
 
 ## Notas
 

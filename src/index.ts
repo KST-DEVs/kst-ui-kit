@@ -15,3 +15,5 @@ export * from "./components/Toast";
 export * from "./components/Modal";
 export * from "./components/Tooltip";
 export * from "./components/Menu";
+export * from "./sounds";
+export * from "./components/SoundSettings";
