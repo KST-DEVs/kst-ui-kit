@@ -18,13 +18,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publicar:
-    name: Publicar Storybook
+  compilar:
+    name: Compilar Storybook
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
@@ -46,6 +43,15 @@ jobs:
         with:
           path: storybook-static
 
+  publicar:
+    name: Publicar en Pages
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Publicar
         id: deploy
         uses: actions/deploy-pages@v4
