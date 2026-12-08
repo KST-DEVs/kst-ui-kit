@@ -15,7 +15,7 @@ function mockSystem(light: boolean) {
   }) as unknown as typeof window.matchMedia;
 }
 
-describe("temas (HU-067)", () => {
+describe("temas (HU-001)", () => {
   beforeEach(() => {
     localStorage.clear();
     delete document.documentElement.dataset.theme;

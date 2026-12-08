@@ -44,7 +44,7 @@ export default defineConfig({
       {
         extends: true,
         plugins: [
-          // Cada historia de Storybook es una prueba: debe renderizar y pasar la revisión de accesibilidad (HU-056)
+          // Cada historia de Storybook es una prueba: debe renderizar y pasar la revisión de accesibilidad (HU-002)
           storybookTest({ configDir: path.join(import.meta.dirname, ".storybook") }),
           tailwindcss(),
         ],
@@ -54,7 +54,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({}),
-            // HU-061: la misma historia se ejecuta en los 3 motores (WebKit es el de Safari)
+            // HU-002: la misma historia se ejecuta en los 3 motores (WebKit es el de Safari)
             instances: [
               { browser: "chromium", name: "chromium" },
               { browser: "firefox", name: "firefox" },

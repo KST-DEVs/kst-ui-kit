@@ -17,7 +17,7 @@ Pendiente → En desarrollo → En revisión → Terminada · (Bloqueada si algo
 
 Detalle y ejemplos en [`03-EQUIPO/flujo-de-trabajo.md`](../03-EQUIPO/flujo-de-trabajo.md).
 
-- Rama: `feat/hu-036-slug-corto` (varias HU: `feat/hu-032-033-slug`)
-- Commit (inglés): `feat: descripción (HU-036)`
-- Título del PR: `HU-036 · Qué hace`
-- Descripción del PR: `Closes #36` (varias: `Closes #32, closes #33`)
+- Rama: `feat/hu-011-slug-corto` (varias HU: `feat/hu-003-004-slug`)
+- Commit (inglés): `feat: descripción (HU-011)`
+- Título del PR: `HU-011 · Qué hace`
+- Descripción del PR: `Closes #12` (varias: `Closes #4, closes #5`)

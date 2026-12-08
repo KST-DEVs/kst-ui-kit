@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /*
-  Temas (HU-067)
+  Temas (HU-001)
   ──────────────
   · Los colores salen de variables CSS (--color-neutral-50 … --color-neutral-950).
     Cada tema solo cambia esas variables en src/styles/index.css: los componentes no cambian.

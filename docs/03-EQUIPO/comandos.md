@@ -89,8 +89,8 @@ gh pr create --base main --title "HU-<HU> · Qué hace" --body "Closes #<issue>"
 git checkout main
 ```
 
-> Varias HU en un PR: `--body "Closes #32, closes #33, closes #37"` (todo en una línea).
-> El número de `#<issue>` es el de la Issue en GitHub, no el de la HU (ej. HU-052 → #67). Lo ves en el tablero o en `03-EQUIPO/reparto.md`.
+> Varias HU en un PR: `--body "Closes #4, closes #5, closes #6"` (todo en una línea).
+> El número de `#<issue>` es el de la Issue en GitHub, no el de la HU (ej. HU-011 → #12). Lo ves en el tablero o en `03-EQUIPO/reparto.md`.
 
 ## 3. Antes de subir: revisar en tu máquina
 

@@ -4,7 +4,7 @@ import { resolveTheme, type Theme } from "../src/theme";
 
 const preview: Preview = {
   tags: ["autodocs"],
-  // Selector de tema en la barra de Storybook (HU-067)
+  // Selector de tema en la barra de Storybook (HU-001)
   globalTypes: {
     theme: {
       description: "Tema",
@@ -29,7 +29,7 @@ const preview: Preview = {
     },
   ],
   parameters: {
-    // Accesibilidad (HU-056): las violaciones hacen fallar la prueba
+    // Accesibilidad (HU-002): las violaciones hacen fallar la prueba
     // en el panel "Accessibility" de Storybook y en `npm run test:stories` (también en la revisión de los PR).
     // Para desactivarlo en una historia puntual: parameters: { a11y: { test: "off" } }
     a11y: { test: "error" },

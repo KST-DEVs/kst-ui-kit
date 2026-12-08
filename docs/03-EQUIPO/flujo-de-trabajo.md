@@ -19,14 +19,14 @@ Issue HU-XXX ──► rama ──► commits ──► PR (Closes #N) ──►
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
 git checkout main && ^
 git pull && ^
-git checkout -b feat/hu-036-command-palette
+git checkout -b feat/hu-011-command-palette
 ```
 
 | Tipo | Nombre de rama |
 |------|----------------|
-| Funcionalidad | `feat/hu-036-descripcion-corta` |
-| Varias HU | `feat/hu-032-033-037-descripcion-corta` |
-| Corrección | `fix/hu-036-descripcion-corta` |
+| Funcionalidad | `feat/hu-011-descripcion-corta` |
+| Varias HU | `feat/hu-003-004-descripcion-corta` |
+| Corrección | `fix/hu-011-descripcion-corta` |
 | Documentación | `docs/descripcion-corta` |
 | CI / scripts | `ci/descripcion-corta` |
 
@@ -38,17 +38,17 @@ Mensaje corto, en inglés, con el tipo al inicio y las HU al final entre parént
 
 | Caso | Mensaje |
 |------|---------|
-| Una HU | `feat: command palette with Ctrl+K (HU-036)` |
-| Varias HU | `feat: alert, popover and create user modal (HU-032, HU-033, HU-037)` |
-| Corrección | `fix: popover closes when clicking inside (HU-033)` |
+| Una HU | `feat: command palette with Ctrl+K (HU-011)` |
+| Varias HU | `feat: base components, windows and messages (HU-003, HU-004)` |
+| Corrección | `fix: menu closes when clicking inside (HU-009)` |
 | Sin HU | `docs: team workflow` · `ci: run lint on PR` |
 
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
 git add src && ^
-git commit -m "feat: command palette with Ctrl+K (HU-036)" && ^
-git push -u origin feat/hu-036-command-palette
+git commit -m "feat: command palette with Ctrl+K (HU-011)" && ^
+git push -u origin feat/hu-011-command-palette
 ```
 
 ## 4. Abre el PR con `Closes #N` ⚠️
@@ -59,14 +59,14 @@ Formato: **`HU-XXX · Qué hace`**. Las HU van primero, separadas por coma.
 
 | Caso | Título |
 |------|--------|
-| Una HU | `HU-034 · Menús desplegables y contextuales` |
-| Varias HU | `HU-032, HU-033, HU-037 · Alert, Popover y Crear usuario` |
+| Una HU | `HU-009 · Menús desplegables y de clic derecho` |
+| Varias HU | `HU-003, HU-004 · Componentes base, ventanas y mensajes` |
 | Sin HU | `Docs · Flujo de trabajo` · `CI · Revisión automática` · `Fix · Cierre del Popover` |
 
 | ❌ Evitar | Por qué |
 |-----------|---------|
-| `feat(menu): menús desplegables (HU-034)` | La HU queda al final y no se ve en la lista |
-| `feat: HU-032,033,037,042,046 sprint 2` | No dice qué hace y los números se mezclan |
+| `feat(menu): menús desplegables (HU-009)` | La HU queda al final y no se ve en la lista |
+| `feat: HU-003,004,008,009,010 sprint 1` | No dice qué hace y los números se mezclan |
 
 
 **Obligatorio:** en la descripción del PR, una línea `Closes #N` **por cada HU** que cumple.
@@ -74,38 +74,38 @@ Así GitHub **cierra la Issue sola** al fusionar el PR a `main`.
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
-gh pr create --base main --title "HU-036 · Búsqueda rápida con Ctrl+K" --body "Closes #36"
+gh pr create --base main --title "HU-011 · Búsqueda rápida con Ctrl+K" --body "Closes #12"
 ```
 
 Si el PR cumple varias HU, **todas en una sola línea**, cada número con su `closes`:
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
-gh pr create --base main --title "HU-032, HU-033, HU-037 · Alert, Popover y Crear usuario" --body "Closes #32, closes #33, closes #37"
+gh pr create --base main --title "HU-003, HU-004 · Componentes base, ventanas y mensajes" --body "Closes #4, closes #5"
 ```
 
 > ⚠️ En CMD (Windows) **no** escribas el texto en varias líneas dentro de las comillas:
-> CMD corta el comando en el primer salto de línea y solo se guarda `Closes #32`.
+> CMD corta el comando en el primer salto de línea y solo se guarda `Closes #4`.
 
 | ✅ Correcto | ❌ Incorrecto |
 |------------|--------------|
-| `Closes #32` | `HU-032` (no cierra nada) |
-| `Closes #32, closes #33` | `Closes #32, #33` (solo cierra la #32) |
+| `Closes #4` | `HU-003` (no cierra nada) |
+| `Closes #4, closes #5` | `Closes #4, #5` (solo cierra la #4) |
 | En la **descripción** del PR | Solo en el título o en el commit |
 
 ¿Se te olvidó? Edita la descripción **antes** del merge (una sola línea):
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
-gh pr edit 52 --body "Closes #32, closes #33"
+gh pr edit 31 --body "Closes #4, closes #5"
 ```
 
 ¿Ya se fusionó sin `closes`? Ciérralas a mano, **una por comando**:
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
-gh issue close 33 && ^
-gh issue close 37
+gh issue close 4 && ^
+gh issue close 5
 ```
 
 En el tablero, mueve la HU a **En revisión**.

@@ -25,3 +25,4 @@ Comandos listos para copiar (Windows y Linux, también para agentes de IA): [`03
 | `03-EQUIPO/` | Integrantes, reparto, flujo de trabajo y comandos |
 | `04-PRODUCTO/` | Visión, alcance, requerimientos funcionales y no funcionales |
 | `05-DISENO/` | Reglas de diseño |
+| `06-SCRIPTS/` | Vacía a propósito: los scripts de gestión no se suben en repos públicos |

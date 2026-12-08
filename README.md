@@ -17,6 +17,19 @@ npm run dev
 
 Storybook abre en [http://localhost:6006](http://localhost:6006). Cambia el tema con el selector **Tema** de la barra superior.
 
+## Uso en tu proyecto
+
+```bash
+npm install @kst-devs/ui-kit
+```
+
+```tsx
+import "@kst-devs/ui-kit/styles.css";
+import { AppLayout, useToast } from "@kst-devs/ui-kit";
+```
+
+> Se publica en GitHub Packages: agrega `@kst-devs:registry=https://npm.pkg.github.com` a tu `.npmrc`.
+
 ## Scripts
 
 | Comando | Qué hace |

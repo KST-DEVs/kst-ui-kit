@@ -3,11 +3,11 @@
 /* Variante dark de Tailwind vinculada al tema (oscuro/claro-oscuro y por defecto) */
 @custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
 
-/* ===== Temas (HU-067) =====
+/* ===== Temas (HU-001) =====
    Los componentes usan la escala neutral de Tailwind (bg-neutral-950, text-neutral-400…).
    Tailwind la lee de variables CSS, así que cada tema solo cambia esas variables.
    <html data-theme="dark | dim | light">  ·  dark = valores originales de Tailwind (no se redefine).
-   Ajuste fino de cada tema: HU-068 (claro) y HU-069 (claro-oscuro). */
+   Ajuste fino de cada tema: HU-026. */
 
 /* Fondo de página (detrás de las tarjetas): clase bg-page */
 @theme {

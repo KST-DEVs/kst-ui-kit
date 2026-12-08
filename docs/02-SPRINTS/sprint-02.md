@@ -1,6 +1,6 @@
 # Sprint 02 · Pantallas
 
-- **Fechas:** del ___ al ___
+- **Fechas:** del 08/12/2026 al 08/12/2026
 - **Objetivo:** Sumar las pantallas de acceso, usuarios, notificaciones, tablas y registros.
 
 ## HU del sprint
