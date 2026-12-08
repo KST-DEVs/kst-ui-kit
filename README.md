@@ -1,6 +1,6 @@
 # KST UI Kit
 
-Kit de interfaz abierto de **KST-DEVs** en React + TypeScript + Tailwind: plantilla de administración, acceso, usuarios, notificaciones, tablas y componentes, con tres temas (oscuro, claro-oscuro y claro).
+Kit de interfaz abierto de **KST-DEVs** en React + TypeScript + Tailwind: plantilla de administración, notificaciones, búsqueda rápida (Ctrl+K) y componentes, con tres temas (oscuro, claro-oscuro y claro). En camino: acceso, usuarios y tablas.
 
 **Storybook en vivo:** [kst-devs.github.io/kst-ui-kit](https://kst-devs.github.io/kst-ui-kit/) · **Avance:** [tablero del proyecto](https://github.com/orgs/KST-DEVs/projects/4) y [`docs/`](docs/README.md)
 
@@ -53,7 +53,7 @@ Los componentes usan la escala `neutral` de Tailwind y el fondo `bg-page`; cada 
 
 ## Cómo trabajamos
 
-Cada cambio es una historia de usuario (HU) con su Issue, su rama y su PR revisado por un compañero y por la revisión automática. Detalle en [`docs/03-EQUIPO/flujo-de-trabajo.md`](docs/03-EQUIPO/flujo-de-trabajo.md).
+Cada cambio es una historia de usuario (HU) con su Issue, su rama y su PR revisado por el owner y por la revisión automática. Detalle en [`docs/03-EQUIPO/flujo-de-trabajo.md`](docs/03-EQUIPO/flujo-de-trabajo.md).
 
 ## Equipo
 
