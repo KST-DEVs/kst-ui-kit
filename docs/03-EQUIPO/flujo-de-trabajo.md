@@ -77,6 +77,8 @@ cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
 gh pr create --base main --title "HU-011 · Búsqueda rápida con Ctrl+K" --body "Closes #12"
 ```
 
+> `#12` es el número de la **Issue**, no el de la HU (HU-011 → #12). Lo ves en `reparto.md`.
+
 Si el PR cumple varias HU, **todas en una sola línea**, cada número con su `closes`:
 
 ```cmd
@@ -123,11 +125,14 @@ gh pr checks 54 --watch
 ```
 El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary**.
 
-## 6. Revisión de un compañero
+## 6. Revisión del Owner
 
-- El revisor deja **Approve** o **Request changes**.
+- Solo el **Owner** revisa y fusiona. Deja **Approve** o **Request changes**.
 - Si piden cambios: corrige en la misma rama y haz `push`.
-- Nadie fusiona su propio PR sin revisión.
+- El Dev nunca fusiona ni aprueba su propio PR.
+- Los PR del Owner se fusionan sin aprobación (el ruleset pide 0).
+
+> En repos **privados** (plan Free) GitHub no lo bloquea, pero **no se hace**: fusionar es tarea del Owner. Cuando las ganancias lo permitan pasaremos a un plan de pago que sí lo bloquea.
 
 ## 7. Merge
 

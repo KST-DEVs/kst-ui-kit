@@ -20,4 +20,4 @@ Detalle y ejemplos en [`03-EQUIPO/flujo-de-trabajo.md`](../03-EQUIPO/flujo-de-tr
 - Rama: `feat/hu-011-slug-corto` (varias HU: `feat/hu-003-004-slug`)
 - Commit (inglés): `feat: descripción (HU-011)`
 - Título del PR: `HU-011 · Qué hace`
-- Descripción del PR: `Closes #12` (varias: `Closes #4, closes #5`)
+- Descripción del PR: `Closes #12` (varias: `Closes #4, closes #5`). El número es el de la Issue, no el de la HU.

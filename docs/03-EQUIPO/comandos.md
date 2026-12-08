@@ -119,7 +119,7 @@ Se corrige en la **misma rama**; el PR se actualiza solo.
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
 git checkout <rama> && ^
 git pull && ^
-git add src && ^
+git add src docs/01-BACKLOG/HU && ^
 git commit -m "fix: what was fixed (HU-<HU>)" && ^
 git push && ^
 git checkout main
@@ -130,7 +130,7 @@ git checkout main
 cd ~/Desktop/KST-DEVs/kst-ui-kit && \
 git checkout <rama> && \
 git pull && \
-git add src && \
+git add src docs/01-BACKLOG/HU && \
 git commit -m "fix: what was fixed (HU-<HU>)" && \
 git push && \
 git checkout main
@@ -172,7 +172,7 @@ git commit -m "merge: main into <rama>" && \
 git push
 ```
 
-## 6. Revisar el PR de un compañero
+## 6. Revisar un PR (Owner)
 
 Trae el PR a una rama local `pr-<N>` **sin tocar tus archivos**.
 
@@ -217,6 +217,8 @@ gh pr review <N> --approve --body "Criterios, tipos, pruebas, lint y build OK."
 ## 7. Fusionar un PR aprobado
 
 Solo fusiona si la revisión automática sale ✓ (`&&` lo garantiza).
+
+> ⚠️ Un check **cancelado** cuenta como “no fallido” y el merge sigue. Si cancelaste el CI, relánzalo antes (ver `configurar-repo.md` §6).
 
 **Windows**
 ```cmd
