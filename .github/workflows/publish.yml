@@ -1,0 +1,79 @@
+# Publicar una versión (HU-020)
+# Se ejecuta al subir un tag vX.Y.Z (ej. v1.0.0):
+#   1. Revisa que el tag coincida con "version" del package.json
+#   2. Lint, tipos, pruebas y build
+#   3. Publica el paquete en GitHub Packages (@kst-devs/ui-kit)
+#   4. Crea el Release en GitHub con las notas de esa versión del CHANGELOG.md
+# Pasos para el equipo: docs/03-EQUIPO/publicar-version.md
+name: Publicar versión
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publicar:
+    name: Publicar en GitHub Packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node 22 con el registro de GitHub
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@kst-devs"
+
+      - name: El tag coincide con la versión del package.json
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          echo "Tag: $GITHUB_REF_NAME · package.json: $VERSION"
+          if [ "$GITHUB_REF_NAME" != "$VERSION" ]; then
+            echo "::error::El tag $GITHUB_REF_NAME no coincide con la versión $VERSION del package.json"
+            exit 1
+          fi
+
+      - name: La versión está en el CHANGELOG
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '
+            $0 ~ "^## \\[" v "\\]" { on=1; next }
+            on && /^## \[/ { exit }
+            on && /^\[.*\]: / { exit }
+            on { print }
+          ' CHANGELOG.md > notas.md
+          if [ ! -s notas.md ]; then
+            echo "::error::Falta la sección ## [$V] en CHANGELOG.md"
+            exit 1
+          fi
+          cat notas.md
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint, tipos y pruebas
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Publicar paquete
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Crear Release
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notas.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
