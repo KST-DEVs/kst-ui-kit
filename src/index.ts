@@ -31,3 +31,5 @@ export * from "./components/UsersPage";
 export * from "./components/SplashScreen";
 export * from "./components/LoginPage";
 export * from "./components/RecoverPasswordPage";
+export * from "./components/Receipt";
+export * from "./components/PrintPreview";
