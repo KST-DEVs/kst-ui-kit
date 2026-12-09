@@ -255,6 +255,7 @@ export function DataTablePage<T>({
     toast?.({ type: "success", title: "Exportación lista", text: "Se abrió la vista para guardar en PDF." });
   };
 
+  // oxlint-disable-next-line react-hooks-js/preserve-manual-memoization
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = rows.filter((r) => {

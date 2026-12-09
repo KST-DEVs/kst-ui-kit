@@ -38,13 +38,13 @@ function Card({ i, lazy, root, onLoaded }: { i: number; lazy: boolean; root: Ref
 
   useEffect(() => {
     if (!inView || st !== "wait") return;
-    setSt("loading");
+    setSt("loading"); // oxlint-disable-line react-hooks-js/set-state-in-effect
     const t = setTimeout(() => {
       setSt("done");
       onLoaded();
     }, 600 + Math.random() * 600);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
   const tag = {

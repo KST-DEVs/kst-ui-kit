@@ -62,7 +62,7 @@ export function SidebarNav({
   onSelectScreen,
   searchPlaceholder = "Buscar módulo",
   collapsed = false,
-  onExpand,
+  onExpand: _onExpand,
   storageKey = "kst-sidebar-modulos",
 }: SidebarNavProps) {
   const [query, setQuery] = useState("");
