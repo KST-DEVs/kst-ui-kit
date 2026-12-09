@@ -51,11 +51,11 @@ export const GestionUsuarios: Story = {
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
+    const table = canvas.getByRole("table");
 
     await step("Busca un usuario", async () => {
       await userEvent.type(canvas.getByPlaceholderText("Buscar usuario…"), "carla");
       await userEvent.click(canvas.getByRole("button", { name: "Buscar" }));
-      const table = canvas.getByRole("table");
       await waitFor(() => expect(within(table).queryByText("Ana Torres")).not.toBeInTheDocument());
       expect(within(table).getByText("Carla Ruiz")).toBeInTheDocument();
       await userEvent.clear(canvas.getByPlaceholderText("Buscar usuario…"));
@@ -68,11 +68,11 @@ export const GestionUsuarios: Story = {
       await userEvent.type(body.getByLabelText("Correo"), "mario@example.com");
       await userEvent.type(body.getByLabelText("Contraseña"), "clave1234");
       await userEvent.click(body.getByRole("button", { name: "Crear usuario" }));
-      await waitFor(() => expect(canvas.getByText("Mario Vega")).toBeInTheDocument());
+      await waitFor(() => expect(within(table).getByText("Mario Vega")).toBeInTheDocument());
     });
 
     await step("Edita y bloquea un usuario", async () => {
-      const row = canvas.getByText("Luis Pérez").closest("tr") as HTMLElement;
+      const row = within(table).getByText("Luis Pérez").closest("tr") as HTMLElement;
       await userEvent.click(within(row).getByRole("button", { name: "Editar" }));
       const name = body.getByLabelText("Nombre");
       await userEvent.clear(name);
@@ -80,17 +80,17 @@ export const GestionUsuarios: Story = {
       await userEvent.click(body.getByLabelText("Estado"));
       await userEvent.click(body.getByRole("option", { name: "Bloqueado" }));
       await userEvent.click(body.getByRole("button", { name: "Guardar" }));
-      await waitFor(() => expect(canvas.getByText("Luis P.")).toBeInTheDocument());
-      expect(canvas.getAllByText("Bloqueado").length).toBeGreaterThan(0);
+      await waitFor(() => expect(within(table).getByText("Luis P.")).toBeInTheDocument());
+      expect(within(table).getAllByText("Bloqueado").length).toBeGreaterThan(0);
     });
 
     await step("Elimina y deshace", async () => {
-      const row = canvas.getByText("Ana Torres").closest("tr") as HTMLElement;
+      const row = within(table).getByText("Ana Torres").closest("tr") as HTMLElement;
       await userEvent.click(within(row).getByRole("button", { name: "Eliminar" }));
       await userEvent.click(body.getByRole("button", { name: "Eliminar" }));
-      await waitFor(() => expect(canvas.queryByText("Ana Torres")).not.toBeInTheDocument());
+      await waitFor(() => expect(within(table).queryByText("Ana Torres")).not.toBeInTheDocument());
       await userEvent.click(body.getByRole("button", { name: "Deshacer" }));
-      await waitFor(() => expect(canvas.getByText("Ana Torres")).toBeInTheDocument());
+      await waitFor(() => expect(within(table).getByText("Ana Torres")).toBeInTheDocument());
     });
   },
 };
