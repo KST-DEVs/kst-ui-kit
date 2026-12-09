@@ -133,8 +133,8 @@ export function ToastProvider({ children, max = 3 }: { children: ReactNode; max?
                 onMouseLeave={() => resume(t.id)}
                 onFocus={() => pause(t.id)}
                 onBlur={() => resume(t.id)}
-                className={`kst-anim pointer-events-auto relative flex max-w-full animate-[kst-rise_0.22s_ease-out] items-center gap-4 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-4 pl-4 pr-3 text-neutral-100 shadow-2xl shadow-black ${
-                  t.action ? "w-[400px]" : "w-[340px]"
+                className={`kst-anim pointer-events-auto relative flex w-[calc(100vw-2rem)] max-w-full animate-[kst-rise_0.22s_ease-out] items-center gap-3 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-4 pl-4 pr-3 text-neutral-100 shadow-2xl shadow-black sm:gap-4 ${
+                  t.action ? "sm:w-[400px]" : "sm:w-[340px]"
                 }`}
               >
                 {t.type === "warning" ? (

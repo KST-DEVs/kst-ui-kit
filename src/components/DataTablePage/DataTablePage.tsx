@@ -116,7 +116,7 @@ function SearchBox({
 
   return (
     <form
-      className="flex min-w-60 flex-1 gap-3"
+      className="flex min-w-0 flex-1 gap-3 sm:min-w-60"
       onSubmit={(e) => {
         e.preventDefault();
         onSearch(text);
