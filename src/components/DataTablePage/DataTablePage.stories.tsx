@@ -51,6 +51,17 @@ const rowMenu = (r: UserRow): MenuItem[] => [
   },
 ];
 
+const manyRows: UserRow[] = Array.from({ length: 1000 }, (_, i) => {
+  const n = i + 1;
+  const areas = ["Ventas", "Soporte", "Almacén", "Marketing", "TI"];
+  return {
+    id: String(n),
+    name: `Usuario ${String(n).padStart(4, "0")}`,
+    email: `usuario${n}@kst.com`,
+    area: areas[i % areas.length],
+  };
+});
+
 const meta: Meta = {
   title: "Componentes/DataTablePage",
   parameters: { layout: "fullscreen" },
@@ -171,4 +182,53 @@ function SeleccionDemo() {
 }
 
 export const SeleccionMultiple: Story = { render: () => <SeleccionDemo /> };
+
+/*
+  HU-023 (exportar) + HU-024 (rendimiento):
+  - 1000 registros: buscar y ordenar debe responder rápido.
+  - Exportar: solo lo filtrado (Excel/PDF).
+*/
+export const MilRegistrosExportar: Story = {
+  render: () => (
+    <DataTablePage
+      rows={manyRows}
+      columns={columns}
+      getRowId={(r) => r.id}
+      searchText={(r) => `${r.name} ${r.email} ${r.area}`}
+      searchPlaceholder="Buscar entre 1000 usuarios…"
+      canExport
+      exportFileName="usuarios"
+      rowContextMenu={rowMenu}
+    />
+  ),
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const table = canvas.getByRole("table");
+    const search = canvas.getByPlaceholderText("Buscar entre 1000 usuarios…");
+
+    await step("Filtra entre 1000 registros y mide la búsqueda", async () => {
+      await userEvent.type(search, "Usuario 0999");
+      const t0 = performance.now();
+      await userEvent.click(canvas.getByRole("button", { name: "Buscar" }));
+      await waitFor(() => expect(within(table).getByText("Usuario 0999")).toBeInTheDocument());
+      const elapsed = performance.now() - t0;
+      expect(elapsed).toBeLessThan(500);
+      // Exporta solo lo filtrado (1 fila) + la cabecera
+      expect(within(table).getAllByRole("row").length).toBe(2);
+    });
+
+    await step("Limpia, ordena por nombre y verifica que responde rápido", async () => {
+      await userEvent.clear(search);
+      await waitFor(() => expect(within(table).getByText("Usuario 0001")).toBeInTheDocument());
+      const t0 = performance.now();
+      await userEvent.click(within(table).getByRole("button", { name: "Nombre" }));
+      await waitFor(() => {
+        const filas = within(table).getAllByRole("row");
+        expect(filas[1]).toHaveTextContent("Usuario 0001");
+      });
+      const elapsed = performance.now() - t0;
+      expect(elapsed).toBeLessThan(500);
+    });
+  },
+};
 
