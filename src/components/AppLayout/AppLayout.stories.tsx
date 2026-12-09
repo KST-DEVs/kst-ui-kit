@@ -5,6 +5,7 @@ import type { AppModule } from "./SidebarNav";
 import { useStoredState } from "../../hooks";
 import { SoundSettings } from "../SoundSettings";
 import { NotificationsPage } from "../NotificationsPage";
+import { UsersPage, type UserRow } from "../UsersPage";
 import { ToastProvider, useToast } from "../Toast";
 import { areSoundsEnabled, playSound, setSoundsEnabled } from "../../sounds";
 import { themeMenuItems, useTheme } from "../../theme";
@@ -16,7 +17,7 @@ import pkg from "../../../package.json";
   Plantilla de la aplicación (HU-005)
   ───────────────────────────────────
   Menú lateral con módulos y submódulos, header con campana y menú de usuario (tema y sonidos).
-  Búsqueda rápida con Ctrl+K (HU-011) y pantalla de notificaciones (HU-012). Usuarios llega en la HU-014.
+  Búsqueda rápida con Ctrl+K (HU-011) y pantalla de notificaciones (HU-012) y gestión de usuarios (HU-014).
 */
 
 const Icon = ({ d }: { d: ReactNode }) => (
@@ -53,6 +54,11 @@ function Demo({ defaultSidebarOpen = true, remember = true }: { defaultSidebarOp
   const { theme, setTheme } = useTheme();
   const [notifications, setNotifications] = useState(ejemploNotificaciones);
   const [muted, setMuted] = useState(false);
+  const [users, setUsers] = useState<UserRow[]>([
+    { id: "1", name: "Ana Torres", email: "ana@example.com", status: "active" },
+    { id: "2", name: "Luis Pérez", email: "luis@example.com", status: "active" },
+    { id: "3", name: "Carla Ruiz", email: "carla@example.com", status: "blocked" },
+  ]);
   const toast = useToast();
 
   const mod = modules.find((m) => m.id === moduleId);
@@ -144,12 +150,20 @@ function Demo({ defaultSidebarOpen = true, remember = true }: { defaultSidebarOp
           muted={muted}
           onToggleMute={() => setMuted((v) => !v)}
         />
+      ) : screenId === "usuarios" ? (
+        <UsersPage
+          users={users}
+          onCreate={(u) => setUsers((old) => [{ ...u, id: String(Date.now()), status: "active" }, ...old])}
+          onUpdate={(id, u) =>
+            setUsers((old) => old.map((r) => (r.id === id ? { ...r, name: u.name, email: u.email, status: u.status } : r)))
+          }
+          onDelete={(id) => setUsers((old) => old.filter((r) => r.id !== id))}
+          onRestore={(user) => setUsers((old) => [user, ...old])}
+        />
       ) : (
         <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-8">
-          <h2 className="text-xl font-semibold">{screen?.label ?? mod?.label} — próximamente</h2>
-          <p className="mt-2 text-sm text-neutral-400">
-            La gestión de usuarios llega en la HU-014.
-          </p>
+          <h2 className="text-xl font-semibold">{screen?.label ?? mod?.label}</h2>
+          <p className="mt-2 text-sm text-neutral-400">Pantalla de ejemplo.</p>
         </div>
       )}
     </AppLayout>
