@@ -87,7 +87,7 @@ export const GestionUsuarios: Story = {
     await step("Elimina y deshace", async () => {
       const row = within(table).getByText("Ana Torres").closest("tr") as HTMLElement;
       await userEvent.click(within(row).getByRole("button", { name: "Eliminar" }));
-      await userEvent.click(within(body.getByRole("dialog")).getByRole("button", { name: "Eliminar" }));
+      await userEvent.click(within(await body.findByRole("alertdialog")).getByRole("button", { name: "Eliminar" }));
       await waitFor(() => expect(within(table).queryByText("Ana Torres")).not.toBeInTheDocument());
       await userEvent.click(body.getByRole("button", { name: "Deshacer" }));
       await waitFor(() => expect(within(table).getByText("Ana Torres")).toBeInTheDocument());
