@@ -27,7 +27,7 @@ permissions:
 jobs:
   revisar:
     name: Lint + Tipos + Pruebas + Accesibilidad + Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # fijo: en 26.04 Playwright no instala sus dependencias
     timeout-minutes: 15
     steps:
       - name: Descargar código
@@ -98,7 +98,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+          key: playwright-${{ runner.os }}-${{ env.ImageOS }}-${{ steps.pw.outputs.version }}  # ImageOS: los binarios dependen de la versión de Ubuntu
 
       - name: Navegadores para las pruebas de historias
         if: steps.cambios.outputs.solo_docs != 'true' && (steps.pw-cache.outputs.cache-hit != 'true')
