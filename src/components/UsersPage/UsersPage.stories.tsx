@@ -55,10 +55,11 @@ export const GestionUsuarios: Story = {
     await step("Busca un usuario", async () => {
       await userEvent.type(canvas.getByPlaceholderText("Buscar usuario…"), "carla");
       await userEvent.click(canvas.getByRole("button", { name: "Buscar" }));
-      await waitFor(() => expect(canvas.queryByText("Ana Torres")).not.toBeInTheDocument());
-      expect(canvas.getByText("Carla Ruiz")).toBeInTheDocument();
+      const table = canvas.getByRole("table");
+      await waitFor(() => expect(within(table).queryByText("Ana Torres")).not.toBeInTheDocument());
+      expect(within(table).getByText("Carla Ruiz")).toBeInTheDocument();
       await userEvent.clear(canvas.getByPlaceholderText("Buscar usuario…"));
-      await waitFor(() => expect(canvas.getByText("Ana Torres")).toBeInTheDocument());
+      await waitFor(() => expect(within(table).getByText("Ana Torres")).toBeInTheDocument());
     });
 
     await step("Crea un usuario", async () => {
