@@ -23,4 +23,6 @@ export * from "./components/Popover";
 export * from "./components/Form";
 export * from "./components/CommandPalette";
 export * from "./components/NotificationsPage";
+export * from "./components/DataTablePage";
+export * from "./components/RecordModal";
 export * from "./components/CreateUserModal";

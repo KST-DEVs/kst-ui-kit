@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 2
 - **Responsable:** @richardpdavisj
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] RecordModal en modo ver, crear y editar
-- [ ] Validación de campos obligatorios
-- [ ] Toast al guardar
+- [x] RecordModal en modo ver, crear y editar
+- [x] Validación de campos obligatorios
+- [x] Toast al guardar
 
 ## Notas
 

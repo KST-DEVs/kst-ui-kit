@@ -7,14 +7,14 @@
 - **Prioridad:** M
 - **Sprint:** 2
 - **Responsable:** @richardpdavisj
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] DataTablePage con búsqueda, filtros y páginas
-- [ ] Orden por columna
-- [ ] Selección múltiple con acciones
-- [ ] Vista de tarjetas en el celular
+- [x] DataTablePage con búsqueda, filtros y páginas
+- [x] Orden por columna
+- [x] Selección múltiple con acciones
+- [x] Vista de tarjetas en el celular
 
 ## Notas
 
