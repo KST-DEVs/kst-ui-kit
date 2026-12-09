@@ -102,8 +102,9 @@ export function Select({
   const current = options.find(([v]) => v === value);
 
   useEffect(() => {
-    if (open) setHi(Math.max(0, options.findIndex(([v]) => v === value)));
-  }, [open, options, value]);
+    if (open) setHi(Math.max(0, options.findIndex(([v]) => v === value))); // oxlint-disable-line react-hooks-js/set-state-in-effect
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- reset highlight when opening
+  }, [open]);
 
   const pick = (i: number) => {
     onChange(options[i][0]);
@@ -113,12 +114,13 @@ export function Select({
   const onKey = (e: KeyboardEvent) => {
     if (!open && ["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
       e.preventDefault();
-      return setOpen(true);
+      setOpen(true);
+      return;
     }
     if (!open) return;
-    if (e.key === "ArrowDown") (e.preventDefault(), setHi((h) => Math.min(options.length - 1, h + 1)));
-    else if (e.key === "ArrowUp") (e.preventDefault(), setHi((h) => Math.max(0, h - 1)));
-    else if (e.key === "Enter" || e.key === " ") (e.preventDefault(), pick(hi));
+    if (e.key === "ArrowDown") { e.preventDefault(); setHi((h) => Math.min(options.length - 1, h + 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setHi((h) => Math.max(0, h - 1)); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(hi); }
     else if (e.key === "Tab") setOpen(false);
     else if (e.key.length === 1) {
       const i = options.findIndex(([, l]) => l.toLowerCase().startsWith(e.key.toLowerCase()));

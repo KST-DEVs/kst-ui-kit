@@ -116,7 +116,7 @@ function SearchBox({
 
   return (
     <form
-      className="flex min-w-60 flex-1 gap-3"
+      className="flex min-w-0 flex-1 gap-3 sm:min-w-60"
       onSubmit={(e) => {
         e.preventDefault();
         onSearch(text);
@@ -255,6 +255,7 @@ export function DataTablePage<T>({
     toast?.({ type: "success", title: "Exportación lista", text: "Se abrió la vista para guardar en PDF." });
   };
 
+  // oxlint-disable-next-line react-hooks-js/preserve-manual-memoization
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = rows.filter((r) => {

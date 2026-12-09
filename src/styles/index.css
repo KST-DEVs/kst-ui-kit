@@ -115,7 +115,16 @@
 @keyframes kst-drawer { from { transform: translateX(-100%); } }
 @keyframes kst-shrink { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .kst-anim { animation: none !important; }
+  .kst-anim, .animate-spin { animation: none !important; }
+  /* HU-026: sin animaciones ni transiciones cuando el usuario lo pide */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ===== Badge ===== */

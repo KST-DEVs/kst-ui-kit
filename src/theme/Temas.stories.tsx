@@ -1,52 +1,67 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { THEME_LABELS } from "./index";
+import { Button } from "../components/Button";
+import { Alert } from "../components/Alert";
+import { StatusBadge } from "../components/Badge";
+import { TextField, SelectField } from "../components/Form";
+import type { Theme } from "./index";
 
-/*
-  Temas (HU-001)
-  ──────────────
-  Los componentes usan la escala neutral de Tailwind y el fondo bg-page.
-  Cada tema solo cambia esas variables CSS (src/styles/index.css).
-  Cambia de tema con el selector "Tema" de la barra de Storybook.
-*/
+const meta: Meta = {
+  title: "Tema/Galería de temas",
+  parameters: { layout: "fullscreen" },
+};
 
-const escala = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
+export default meta;
+type Story = StoryObj;
 
-function Paleta({ tema }: { tema: string }) {
+const temas: { id: Theme; nombre: string }[] = [
+  { id: "dark", nombre: "Oscuro" },
+  { id: "dim", nombre: "Claro-oscuro" },
+  { id: "light", nombre: "Claro" },
+];
+
+function Panel({ id, nombre }: { id: Theme; nombre: string }) {
   return (
-    <div className="min-h-screen bg-page p-6 text-neutral-100">
-      <div className="mx-auto max-w-3xl space-y-6">
-        <header className="space-y-1">
-          <h1 className="text-2xl font-bold">Tema {tema}</h1>
-          <p className="text-sm text-neutral-400">Escala neutral y fondo de página que usan todos los componentes.</p>
-        </header>
-        <section className="rounded-xl border border-neutral-800 bg-neutral-950 p-6">
-          <ul className="grid grid-cols-4 gap-4 sm:grid-cols-6">
-            {escala.map((n) => (
-              <li key={n} className="space-y-2">
-                <div className="h-12 rounded-lg border border-neutral-700" style={{ background: `var(--color-neutral-${n})` }} />
-                <p className="text-xs text-neutral-300">neutral-{n}</p>
-              </li>
-            ))}
-            <li className="space-y-2">
-              <div className="h-12 rounded-lg border border-neutral-700 bg-page" />
-              <p className="text-xs text-neutral-300">page</p>
-            </li>
-          </ul>
-        </section>
+    <section data-theme={id} className="flex-1 rounded-xl border border-neutral-800 bg-page p-5 text-neutral-100">
+      <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Tema</p>
+      <h2 className="mt-1 text-lg font-semibold text-neutral-100">{nombre}</h2>
+      <p className="mt-1 text-sm text-neutral-400">Texto secundario legible en este tema.</p>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button>Primario</Button>
+        <Button variant="secondary">Secundario</Button>
+        <Button variant="ghost">Fantasma</Button>
+        <Button variant="danger">Peligro</Button>
       </div>
-    </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <StatusBadge tone="success">Activo</StatusBadge>
+        <StatusBadge tone="warning">Pendiente</StatusBadge>
+        <StatusBadge tone="danger">Bloqueado</StatusBadge>
+        <StatusBadge tone="info">Nuevo</StatusBadge>
+        <StatusBadge tone="neutral" dot={false}>Leída</StatusBadge>
+      </div>
+
+      <div className="mt-4 space-y-3">
+        <Alert type="info" title="Información">Mensaje informativo de ejemplo.</Alert>
+        <Alert type="success" title="Listo">Operación completada.</Alert>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <TextField label="Nombre" placeholder="Escribe aquí" />
+        <SelectField label="Estado" options={[["", "Todos"], ["a", "Activo"]]} value="" onChange={() => {}} />
+      </div>
+    </section>
   );
 }
 
-const meta = {
-  title: "Temas/Paleta",
-  component: Paleta,
-  parameters: { layout: "fullscreen" },
-} satisfies Meta<typeof Paleta>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Oscuro: Story = { globals: { theme: "dark" }, args: { tema: THEME_LABELS.dark } };
-export const ClaroOscuro: Story = { globals: { theme: "dim" }, args: { tema: THEME_LABELS.dim } };
-export const Claro: Story = { globals: { theme: "light" }, args: { tema: THEME_LABELS.light } };
+export const Galeria: Story = {
+  render: () => (
+    <div className="min-h-screen bg-neutral-950 p-4">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-4 xl:flex-row">
+        {temas.map((t) => (
+          <Panel key={t.id} {...t} />
+        ))}
+      </div>
+    </div>
+  ),
+};

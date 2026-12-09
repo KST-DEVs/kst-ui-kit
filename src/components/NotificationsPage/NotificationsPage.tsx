@@ -72,7 +72,7 @@ export function NotificationsPage({
       {/* ===== BARRA DE HERRAMIENTAS ===== */}
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-3">
         <form
-          className="flex min-w-60 flex-1 gap-3"
+          className="flex min-w-0 flex-1 gap-3 sm:min-w-60"
           onSubmit={(e) => {
             e.preventDefault();
             setQuery(text);
@@ -168,8 +168,86 @@ export function NotificationsPage({
         </div>
       )}
 
-      {/* ===== TABLA ===== */}
-      <div className="overflow-x-auto rounded-xl border border-neutral-800">
+      {/* ===== LISTA ===== */}
+      <div className="rounded-xl border border-neutral-800">
+        {/* Celular: tarjetas */}
+        <ul className="divide-y divide-neutral-800 bg-neutral-950 md:hidden">
+          {rows.length === 0 && (
+            <li>
+              {notifications.length === 0 ? (
+                <EmptyState compact kind="first" title="No tienes notificaciones" text="Aquí aparecerán los avisos importantes del sistema." />
+              ) : (
+                <EmptyState compact kind="search" title="Ninguna notificación coincide" text="Prueba con otra búsqueda o quita los filtros.">
+                  <EmptyAction
+                    onClick={() => {
+                      setText("");
+                      setQuery("");
+                      setFilter("todas");
+                      setTypeFilter("");
+                    }}
+                  >
+                    Limpiar búsqueda y filtros
+                  </EmptyAction>
+                </EmptyState>
+              )}
+            </li>
+          )}
+          {rows.map((n) => (
+            <li key={n.id} className={`space-y-2 px-4 py-4 text-sm ${n.read ? "bg-neutral-950" : "bg-neutral-900/60"}`}>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  {n.type && <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">{n.type}</p>}
+                  <p className={`mt-0.5 font-semibold ${n.read ? "text-neutral-300" : "text-neutral-100"}`}>{n.title}</p>
+                </div>
+                {n.read ? <StatusBadge tone="neutral" dot={false}>Leída</StatusBadge> : <StatusBadge tone="danger">Nueva</StatusBadge>}
+              </div>
+              {n.description && (
+                <p className={`text-neutral-400 ${expanded[n.id] ? "" : "line-clamp-2"}`}>{n.description}</p>
+              )}
+              <div className="flex items-center justify-between gap-4 text-neutral-500">
+                <span className="min-w-0 truncate">{n.company ?? "—"}</span>
+                <span className="shrink-0 whitespace-nowrap">{n.date}</span>
+              </div>
+              <div className="flex justify-end gap-2 pt-1">
+                <Tooltip text={expanded[n.id] ? "Ver menos" : "Ver mensaje completo"}>
+                  <button
+                    type="button"
+                    aria-label="Ver"
+                    onClick={() => {
+                      setExpanded((e) => ({ ...e, [n.id]: !e[n.id] }));
+                      onView?.(n.id);
+                    }}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-800 text-neutral-300 hover:bg-neutral-800"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </Tooltip>
+                <Tooltip text={n.read ? "Ya está leída" : "Marcar como leída"}>
+                  <span className="inline-flex" tabIndex={n.read ? 0 : -1}>
+                    <button
+                      type="button"
+                      aria-label="Marcar como leída"
+                      disabled={n.read}
+                      onClick={() => onMarkRead?.(n.id)}
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-800 text-neutral-300 hover:bg-neutral-800 disabled:pointer-events-none disabled:opacity-30"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                        <path d="m2 12 5 5L18 6" />
+                        <path d="m12 16 1 1L22 8" />
+                      </svg>
+                    </button>
+                  </span>
+                </Tooltip>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* Escritorio: tabla */}
+        <div className="hidden overflow-x-auto rounded-t-xl md:block">
         <table className="w-full min-w-[800px] text-left text-sm">
           <thead className="bg-neutral-900 text-neutral-400">
             <tr>
@@ -257,6 +335,7 @@ export function NotificationsPage({
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
