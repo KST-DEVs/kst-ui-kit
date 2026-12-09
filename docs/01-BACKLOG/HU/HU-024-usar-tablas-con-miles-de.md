@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 3
 - **Responsable:** @richardpdavisj
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Historia con 1000 registros
-- [ ] Buscar y ordenar en menos de 200 ms
-- [ ] Probado en los 3 navegadores
+- [x] Historia con 1000 registros
+- [x] Buscar y ordenar en menos de 200 ms
+- [x] Probado en los 3 navegadores
 
 ## Notas
 
