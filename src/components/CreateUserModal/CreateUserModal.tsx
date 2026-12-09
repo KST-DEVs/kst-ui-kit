@@ -15,7 +15,7 @@ export interface CreateUserModalProps {
   onCreate: (user: NewUser) => void;
 }
 
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRe = /^[^\s@.]+(?:\.[^\s@.]+)*@[^\s@.]+(?:\.[^\s@.]+)+$/;
 const MIN_PASSWORD = 8;
 
 /*
