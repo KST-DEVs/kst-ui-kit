@@ -20,7 +20,7 @@ concurrency:
 jobs:
   compilar:
     name: Compilar Storybook
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # fijo: en 26.04 Playwright no instala sus dependencias
     timeout-minutes: 10
     steps:
       - name: Descargar código
@@ -46,7 +46,7 @@ jobs:
   publicar:
     name: Publicar en Pages
     needs: compilar
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # fijo: en 26.04 Playwright no instala sus dependencias
     timeout-minutes: 5
     environment:
       name: github-pages

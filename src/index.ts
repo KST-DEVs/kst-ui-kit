@@ -26,6 +26,7 @@ export * from "./components/NotificationsPage";
 export * from "./components/DataTablePage";
 export * from "./components/RecordModal";
 export * from "./components/CreateUserModal";
+export * from "./components/UsersPage";
 export * from "./components/SplashScreen";
 export * from "./components/LoginPage";
 export * from "./components/RecoverPasswordPage";
