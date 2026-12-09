@@ -27,3 +27,4 @@ export * from "./components/DataTablePage";
 export * from "./components/RecordModal";
 export * from "./components/Lightbox";
 export * from "./components/CreateUserModal";
+export * from "./components/UsersPage";

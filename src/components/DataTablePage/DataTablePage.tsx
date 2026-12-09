@@ -282,13 +282,18 @@ export function DataTablePage<T>({
   }, [rows, filters, values, query, searchText, sortKey, sortDir, columns]);
 
   // ===== PAGINACIÓN =====
-  const [page, setPage] = useState(1);
+  const [rawPage, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
   const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
   // Al buscar, filtrar, ordenar o cambiar tamaño → vuelve a la página 1
-  useEffect(() => setPage(1), [query, values, pageSize, sortKey, sortDir]);
-  // Si se borran filas y la página queda vacía, retrocede
-  useEffect(() => setPage((p) => Math.min(p, totalPages)), [totalPages]);
+  const resetKey = `${query}\0${JSON.stringify(values)}\0${pageSize}\0${sortKey ?? ""}\0${sortDir}`;
+  const [lastResetKey, setLastResetKey] = useState(resetKey);
+  if (lastResetKey !== resetKey) {
+    setLastResetKey(resetKey);
+    setPage(1);
+  }
+  // Si se borran filas y la página queda vacía, retrocede (derivado, sin effect)
+  const page = Math.min(rawPage, totalPages);
   const pageRows = visible.slice((page - 1) * pageSize, page * pageSize);
   const from = visible.length === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, visible.length);

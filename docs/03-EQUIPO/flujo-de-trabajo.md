@@ -43,6 +43,9 @@ Mensaje corto, en inglés, con el tipo al inicio y las HU al final entre parént
 | Corrección | `fix: menu closes when clicking inside (HU-009)` |
 | Sin HU | `docs: team workflow` · `ci: run lint on PR` |
 
+> 🚫 **Ninguna IA como autor ni contribuidor** (repos públicos y privados): nada de `Co-authored-by: <agente>` ni `Generated with …` en commits ni en el PR.
+> El check **Autoría sin IA** lo bloquea. Regla completa: [`agentes-ia.md`](agentes-ia.md).
+
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
@@ -130,7 +133,31 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 - Solo el **Owner** revisa y fusiona. Deja **Approve** o **Request changes**.
 - Si piden cambios: corrige en la misma rama y haz `push`.
 - El Dev nunca fusiona ni aprueba su propio PR.
+- **No se fusiona** un PR con firma de IA o con el check *Autoría sin IA* en rojo ([`agentes-ia.md`](agentes-ia.md)).
 - Los PR del Owner se fusionan sin aprobación (el ruleset pide 0).
+
+### Cómo revisar (web)
+
+1. En el PR: **Files changed** → **Submit review** (botón verde arriba a la derecha).
+2. Elige **Approve** (todo bien) o **Request changes** (falta algo), escribe el comentario y pulsa **Submit review**.
+   - Comando equivalente: `comandos.md`, paso 6.
+3. **Request changes bloquea el merge** hasta que el Owner apruebe. GitHub **no** lo quita solo aunque el Dev corrija: hay que volver a revisar y dar **Approve**.
+
+**El comentario** (corto, uno por punto):
+- **Dónde:** archivo y línea (`src/…/X.tsx:59`).
+- **Qué falla:** el error o el criterio de la HU que no se cumple.
+- **Cómo arreglarlo:** la línea o el cambio propuesto.
+- Termina con: *"Luego haz push y vuelve a pedir revisión."*
+
+**El Dev**, al recibirlo: corrige en la misma rama (`comandos.md`, paso 4), `push` y **Re-request review** (🔄 junto al nombre del Owner en *Reviewers*).
+
+### Antes de aprobar
+
+- Checks en verde: CI, CodeQL y *Autoría sin IA*.
+- Si el CI falla, abre el log (*Details*):
+  - **Falla el código** (prueba, lint, tipos) → Request changes con el archivo y la línea.
+  - **Falla GitHub** (no instala navegadores, *timeout*, red) → no es culpa del Dev: **Re-run failed jobs** o `gh run rerun <ID> --failed`.
+- *This branch is out-of-date* → botón **Update branch** (abajo, junto al merge): trae `main` a la rama y el CI vuelve a correr.
 
 > En repos **privados** (plan Free) GitHub no lo bloquea, pero **no se hace**: fusionar es tarea del Owner. Cuando las ganancias lo permitan pasaremos a un plan de pago que sí lo bloquea.
 
@@ -153,3 +180,4 @@ git pull
 - [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:stories` y `npm run build` sin errores
 - [ ] Captura si cambia algo visual
 - [ ] Sin `.env`, claves ni archivos generados (`dist`, `storybook-static`, `node_modules`)
+- [ ] Sin firma de IA en commits ni en el PR (check *Autoría sin IA* en verde)
