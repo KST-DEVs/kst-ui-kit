@@ -7,13 +7,13 @@
 - **Prioridad:** S
 - **Sprint:** 3
 - **Responsable:** @richardpdavisj
-- **Estado:** pendiente
+- **Estado:** hecha
 
 ## Criterios de aceptación
 
-- [ ] Exporta solo lo filtrado
-- [ ] Excel (CSV) y PDF
-- [ ] Celdas peligrosas (`=`, `+`, `-`, `@`) protegidas
+- [x] Exporta solo lo filtrado
+- [x] Excel (CSV) y PDF
+- [x] Celdas peligrosas (`=`, `+`, `-`, `@`) protegidas
 
 ## Notas
 
