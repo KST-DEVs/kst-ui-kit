@@ -1,6 +1,6 @@
 {
   "name": "@kst-devs/ui-kit",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Kit de interfaz abierto de KST-DEVs: plantilla, componentes y temas en React + TypeScript + Tailwind.",
   "repository": {
     "type": "git",

@@ -17,18 +17,30 @@ npm run dev
 
 Storybook abre en [http://localhost:6006](http://localhost:6006). Cambia el tema con el selector **Tema** de la barra superior.
 
-## Uso en tu proyecto
+## Instalar
+
+El paquete se publica en **GitHub Packages** como `@kst-devs/ui-kit`.
+
+1. Crea un `.npmrc` en la raíz de tu proyecto (o en tu carpeta de usuario) con el registro de KST-DEVs:
+
+```ini
+@kst-devs:registry=https://npm.pkg.github.com
+```
+
+2. Instala el kit:
 
 ```bash
 npm install @kst-devs/ui-kit
 ```
+
+3. Importa los estilos y los componentes:
 
 ```tsx
 import "@kst-devs/ui-kit/styles.css";
 import { AppLayout, useToast } from "@kst-devs/ui-kit";
 ```
 
-> Se publica en GitHub Packages: agrega `@kst-devs:registry=https://npm.pkg.github.com` a tu `.npmrc`.
+> Nota: GitHub Packages requiere autenticación para instalar paquetes. Configura un token con permiso `read:packages` en tu `.npmrc` (`//npm.pkg.github.com/:_authToken=TU_TOKEN`) o inicia sesión con `npm login --registry=https://npm.pkg.github.com`.
 
 ## Scripts
 
@@ -50,6 +62,10 @@ const { theme, setTheme } = useTheme(); // "dark" | "dim" | "light" | "system"
 ```
 
 Los componentes usan la escala `neutral` de Tailwind y el fondo `bg-page`; cada tema solo cambia esas variables CSS. Para que la página no parpadee al cargar, copia `THEME_INIT_SCRIPT` en un `<script>` del `<head>`.
+
+## Publicar una versión
+
+Ver [`docs/03-EQUIPO/publicar-version.md`](docs/03-EQUIPO/publicar-version.md). Resumen: el Owner crea un tag `vX.Y.Z` (igual a la versión de `package.json`) y el workflow publica el paquete y el Release.
 
 ## Cómo trabajamos
 
