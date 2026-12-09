@@ -25,6 +25,7 @@ export * from "./components/CommandPalette";
 export * from "./components/NotificationsPage";
 export * from "./components/DataTablePage";
 export * from "./components/RecordModal";
+export * from "./components/Lightbox";
 export * from "./components/CreateUserModal";
 export * from "./components/UsersPage";
 export * from "./components/SplashScreen";
