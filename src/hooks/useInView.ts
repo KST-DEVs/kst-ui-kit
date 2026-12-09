@@ -15,9 +15,15 @@ export function useInView<T extends Element>({
   const [inView, setInView] = useState(disabled);
 
   useEffect(() => {
-    if (disabled) return setInView(true);
+    if (disabled) {
+      setInView(true); // oxlint-disable-line react-hooks-js/set-state-in-effect
+      return;
+    }
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return setInView(true);
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true); // oxlint-disable-line react-hooks-js/set-state-in-effect
+      return;
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {

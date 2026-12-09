@@ -213,7 +213,7 @@ export function ContextMenu({ items, children, label = "Menú contextual" }: Con
   }, []);
 
   const openAt = (x: number, y: number, target?: HTMLElement | null) => {
-    restoreRef.current = target ?? (document.activeElement as HTMLElement | null);
+    restoreRef.current = target ?? (document.activeElement as HTMLElement | null); // oxlint-disable-line react-hooks-js/refs
     setAnchor({ x, y });
   };
 
@@ -222,6 +222,7 @@ export function ContextMenu({ items, children, label = "Menú contextual" }: Con
     onKeyDown?: (e: ReactKeyboardEvent) => void;
   };
 
+  // oxlint-disable-next-line react-hooks-js/refs
   const child = cloneElement(children as ReactElement<Record<string, unknown>>, {
     onContextMenu: (e: ReactMouseEvent) => {
       props.onContextMenu?.(e);

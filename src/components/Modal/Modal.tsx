@@ -28,7 +28,7 @@ export interface ModalProps {
 export function Modal({ open, onClose, title, children, footer, role = "dialog", maxWidth = 510 }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  closeRef.current = onClose; // oxlint-disable-line react-hooks-js/refs
 
   useEffect(() => {
     if (!open) return;

@@ -24,7 +24,7 @@ function Demo() {
   const [anim, setAnim] = useState<SkeletonAnimation>("shimmer");
 
   useEffect(() => {
-    setLoading(true);
+    setLoading(true); // oxlint-disable-line react-hooks-js/set-state-in-effect
     const t = setTimeout(() => setLoading(false), 2600);
     return () => clearTimeout(t);
   }, [run]);

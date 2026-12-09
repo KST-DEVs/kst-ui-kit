@@ -53,13 +53,13 @@ export const Todos: Story = {
             <h2 className="font-semibold">Tamaños y estilos</h2>
             <div className="mt-6 flex flex-wrap items-end gap-10">
               {[
-                [<Spinner size={16} />, "Pequeño"],
-                [<Spinner size={28} />, "Mediano"],
-                [<Spinner size={48} />, "Grande"],
-                [<Spinner variant="dots" size={20} />, "Puntos"],
-                [<Spinner variant="pulse" size={28} />, "Pulso"],
-              ].map(([el, l], k) => (
-                <div key={k} className="flex flex-col items-center gap-3">
+                { el: <Spinner size={16} />, l: "Pequeño" },
+                { el: <Spinner size={28} />, l: "Mediano" },
+                { el: <Spinner size={48} />, l: "Grande" },
+                { el: <Spinner variant="dots" size={20} />, l: "Puntos" },
+                { el: <Spinner variant="pulse" size={28} />, l: "Pulso" },
+              ].map(({ el, l }) => (
+                <div key={l} className="flex flex-col items-center gap-3">
                   {el}
                   <small className="text-neutral-400">{l}</small>
                 </div>

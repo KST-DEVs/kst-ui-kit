@@ -54,6 +54,7 @@ function Demo() {
       clearInterval(t);
       clearTimeout(end);
     };
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- toast is stable
   }, [busy]);
 
   return (
