@@ -152,6 +152,12 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 
 ### Antes de aprobar
 
+- **Avisos que la HU deja vencidos:** busca en el código menciones a la HU del PR (`próximamente`, `llega en la HU-0XX`, `TODO HU-0XX`). Si la HU ya está hecha, el aviso debe desaparecer **en el mismo PR** y la pantalla real debe quedar conectada donde estaba el aviso (plantilla, menú, demo).
+  ```bash
+  git grep -n -iE "HU-0XX|próximamente" -- src
+  ```
+  Si aparece, Request changes: *"Quita el aviso de `archivo:línea` y conecta la pantalla real."*
+
 - Checks en verde: CI, CodeQL y *Autoría*.
 - Si el CI falla, abre el log (*Details*):
   - **Falla el código** (prueba, lint, tipos) → Request changes con el archivo y la línea.
