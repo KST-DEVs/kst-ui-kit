@@ -43,8 +43,7 @@ Mensaje corto, en inglés, con el tipo al inicio y las HU al final entre parént
 | Corrección | `fix: menu closes when clicking inside (HU-009)` |
 | Sin HU | `docs: team workflow` · `ci: run lint on PR` |
 
-> 🚫 **Ninguna IA como autor ni contribuidor** (repos públicos y privados): nada de `Co-authored-by: <agente>` ni `Generated with …` en commits ni en el PR.
-> El check **Autoría sin IA** lo bloquea. Regla completa: [`agentes-ia.md`](agentes-ia.md).
+> **Autoría:** el autor de cada commit es quien lo hizo. Coautores (`Co-authored-by`) solo si son integrantes del equipo ([`integrantes.md`](integrantes.md)), y sin líneas automáticas (`Generated with …`). El check **Autoría** lo revisa.
 
 
 ```cmd
@@ -133,7 +132,7 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 - Solo el **Owner** revisa y fusiona. Deja **Approve** o **Request changes**.
 - Si piden cambios: corrige en la misma rama y haz `push`.
 - El Dev nunca fusiona ni aprueba su propio PR.
-- **No se fusiona** un PR con firma de IA o con el check *Autoría sin IA* en rojo ([`agentes-ia.md`](agentes-ia.md)).
+- **No se fusiona** un PR con el check *Autoría* en rojo.
 - Los PR del Owner se fusionan sin aprobación (el ruleset pide 0).
 
 ### Cómo revisar (web)
@@ -153,7 +152,7 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 
 ### Antes de aprobar
 
-- Checks en verde: CI, CodeQL y *Autoría sin IA*.
+- Checks en verde: CI, CodeQL y *Autoría*.
 - Si el CI falla, abre el log (*Details*):
   - **Falla el código** (prueba, lint, tipos) → Request changes con el archivo y la línea.
   - **Falla GitHub** (no instala navegadores, *timeout*, red) → no es culpa del Dev: **Re-run failed jobs** o `gh run rerun <ID> --failed`.
@@ -163,25 +162,4 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 
 ## 7. Merge
 
-> ⚠️ Antes de **Confirm squash and merge**: revisa el cuadro *Extended description* y **borra cualquier `Co-authored-by:` de una IA** (Claude, Copilot, opencode…). Deja el título como viene (`HU-0XX · … (#N)`).
-> Los `Co-authored-by:` de **personas del equipo** pueden quedarse: aparecen cuando alguien más hizo commits en la rama (p. ej. el Owner pulsó **Update branch**).
-
-
-- Al fusionar, la Issue se cierra sola (por el `Closes #N`) y la HU pasa a **Terminada**.
-- Borra la rama y vuelve a `main`:
-
-```cmd
-cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
-git checkout main && ^
-git pull
-```
-
-## Checklist rápido antes de pedir revisión
-
-- [ ] Rama propia, no `main`
-- [ ] `Closes #N` por cada HU en la descripción
-- [ ] Cumple los criterios de aceptación de la HU
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:stories` y `npm run build` sin errores
-- [ ] Captura si cambia algo visual
-- [ ] Sin `.env`, claves ni archivos generados (`dist`, `storybook-static`, `node_modules`)
-- [ ] Sin firma de IA en commits ni en el PR (check *Autoría sin IA* en verde)
+> ⚠️ Antes de **Confirm squash and merge**: deja el título como viene (`HU-0XX · … (#N)`) y revisa que la *Extended description* quede **limpia**: solo coautores del equipo y sin líneas automáticas.
