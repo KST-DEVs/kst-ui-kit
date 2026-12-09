@@ -163,6 +163,11 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 
 ## 7. Merge
 
+> ⚠️ Antes de **Confirm squash and merge**: **borra toda línea `Co-authored-by:`** del cuadro *Extended description*, y deja el título como viene (`HU-0XX · … (#N)`).
+> Aparece cuando otra persona hizo commits en la rama (p. ej. el Owner pulsó **Update branch**). Si se queda, esa persona sale como coautora de la HU de otro, y si es una IA, sale en *Contributors*.
+> Para evitarlo: que **cada Dev actualice su propia rama** (`comandos.md`, paso 5). El Owner solo usa **Update branch** si el Dev no puede, y entonces borra la línea al fusionar.
+
+
 - Al fusionar, la Issue se cierra sola (por el `Closes #N`) y la HU pasa a **Terminada**.
 - Borra la rama y vuelve a `main`:
 
