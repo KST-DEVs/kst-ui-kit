@@ -28,6 +28,7 @@ Todos usamos la misma estructura, así los comandos sirven para cualquiera:
 | Esperar unos segundos tras `push` antes de `gh pr checks` | Si no, responde *no checks reported* y no espera |
 | Nunca `git push` a `main` | Todo entra por PR |
 | Nunca `git add -A` en el repo del proyecto | Agrega archivos generados; nombra las carpetas o archivos |
+| **Ninguna IA como autor ni coautor**: sin `Co-authored-by` del agente ni `Generated with …` en commits y PR | El squash lo copia a `main` y la IA sale en *Contributors*; ver `agentes-ia.md` |
 
 | | Windows (CMD) | Linux / macOS (bash) |
 |---|---|---|

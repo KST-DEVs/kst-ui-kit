@@ -43,6 +43,9 @@ Mensaje corto, en inglés, con el tipo al inicio y las HU al final entre parént
 | Corrección | `fix: menu closes when clicking inside (HU-009)` |
 | Sin HU | `docs: team workflow` · `ci: run lint on PR` |
 
+> 🚫 **Ninguna IA como autor ni contribuidor** (repos públicos y privados): nada de `Co-authored-by: <agente>` ni `Generated with …` en commits ni en el PR.
+> El check **Autoría sin IA** lo bloquea. Regla completa: [`agentes-ia.md`](agentes-ia.md).
+
 
 ```cmd
 cd /d "%USERPROFILE%\Desktop\KST-DEVs\kst-ui-kit" && ^
@@ -130,6 +133,7 @@ El Storybook del PR se descarga como `.zip` en la pestaña **Checks → Summary*
 - Solo el **Owner** revisa y fusiona. Deja **Approve** o **Request changes**.
 - Si piden cambios: corrige en la misma rama y haz `push`.
 - El Dev nunca fusiona ni aprueba su propio PR.
+- **No se fusiona** un PR con firma de IA o con el check *Autoría sin IA* en rojo ([`agentes-ia.md`](agentes-ia.md)).
 - Los PR del Owner se fusionan sin aprobación (el ruleset pide 0).
 
 > En repos **privados** (plan Free) GitHub no lo bloquea, pero **no se hace**: fusionar es tarea del Owner. Cuando las ganancias lo permitan pasaremos a un plan de pago que sí lo bloquea.
@@ -153,3 +157,4 @@ git pull
 - [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:stories` y `npm run build` sin errores
 - [ ] Captura si cambia algo visual
 - [ ] Sin `.env`, claves ni archivos generados (`dist`, `storybook-static`, `node_modules`)
+- [ ] Sin firma de IA en commits ni en el PR (check *Autoría sin IA* en verde)
