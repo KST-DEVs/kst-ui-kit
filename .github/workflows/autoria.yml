@@ -1,0 +1,53 @@
+# Autoría: ningún agente de IA puede aparecer como autor ni coautor (regla del equipo).
+# Falla si algún commit del PR o su descripción lleva firma de IA:
+#   Co-authored-by: Claude/Copilot/ChatGPT/…, "Generated with …", correos noreply de proveedores de IA.
+# GitHub copia los Co-authored-by al hacer squash y el agente saldría en Contributors.
+name: Autoría
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  autoria:
+    name: Autoría sin IA
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Revisar commits y descripción del PR
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          ia='claude|anthropic|copilot|chatgpt|openai|gpt-[0-9]|gemini|opencode|cursor|codeium|windsurf|devin|aider|tabnine|qwen|deepseek'
+          patron="co-authored-by:.*($ia)|generated (with|by) .*($ia)|🤖 generated|noreply@(anthropic|openai)\.com|($ia)[^ ]*@users\.noreply"
+          fallo=0
+          while read -r c; do
+            datos=$(git log -1 --format='%an <%ae>%n%cn <%ce>%n%B' "$c")
+            if echo "$datos" | grep -qiE "$patron"; then
+              echo "::error::El commit ${c:0:7} lleva firma de IA:"
+              echo "$datos" | grep -iE "$patron" | sed 's/^/    /'
+              fallo=1
+            fi
+          done < <(git rev-list "$BASE..$HEAD")
+          if printf '%s\n%s\n' "$TITLE" "$BODY" | grep -qiE "$patron"; then
+            echo "::error::La descripción del PR lleva firma de IA:"
+            printf '%s\n%s\n' "$TITLE" "$BODY" | grep -iE "$patron" | sed 's/^/    /'
+            fallo=1
+          fi
+          if [ "$fallo" = 1 ]; then
+            echo "Quita la firma antes de fusionar. Cómo: docs/03-EQUIPO/agentes-ia.md (paso 3)."
+            exit 1
+          fi
+          echo "Sin firma de IA. ✔"

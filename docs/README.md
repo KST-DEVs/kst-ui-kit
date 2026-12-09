@@ -13,6 +13,7 @@
 Rama → commits → PR con **`Closes #N`** → revisión → merge. Paso a paso en [`03-EQUIPO/flujo-de-trabajo.md`](03-EQUIPO/flujo-de-trabajo.md).
 
 Comandos listos para copiar (Windows y Linux, también para agentes de IA): [`03-EQUIPO/comandos.md`](03-EQUIPO/comandos.md).
+🚫 Ninguna IA como autor ni contribuidor: [`03-EQUIPO/agentes-ia.md`](03-EQUIPO/agentes-ia.md).
 
 > ⚠️ Todo PR lleva una línea `Closes #N` por cada HU que cumple: así la Issue se cierra sola al fusionar.
 
