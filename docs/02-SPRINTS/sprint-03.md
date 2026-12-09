@@ -1,6 +1,6 @@
 # Sprint 03 · Completar y publicar
 
-- **Fechas:** del ___ al ___
+- **Fechas:** del 09/12/2026 al 09/12/2026, 23:59 (medianoche)
 - **Objetivo:** Comprobantes, exportar, celular, calidad y publicar la versión 1.0.0.
 
 ## HU del sprint
