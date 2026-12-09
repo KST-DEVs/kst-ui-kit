@@ -27,7 +27,7 @@ permissions:
 jobs:
   revisar:
     name: Lint + Tipos + Pruebas + Accesibilidad + Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # fijo: en 26.04 Playwright no instala sus dependencias
     timeout-minutes: 15
     steps:
       - name: Descargar código
